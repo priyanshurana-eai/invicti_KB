@@ -1,0 +1,183 @@
+Title: Vibe-Coded App Security: How To Secure AI-Generated Applications at Scale
+Link: https://www.invicti.com/blog/web-security/vibe-coded-app-security-how-to-secure-ai-generated-applications-at-scale
+
+Vibe coding enables teams to build and ship applications faster than ever before, often with just a few prompts and minimal manual coding. While this speed unlocks innovation, it also introduces new security risks that traditional review processes cannot keep up with. Securing AI-generated applications requires a shift in focus from inspecting code to validating how applications actually behave at runtime.
+Key takeaways
+Vibe-coded applications dramatically increase development speed and can increase the volume of unverified code entering production.
+The main risk is not “bad AI code” but having code deployed without meaningful security validation.
+Hallucinated or incomplete logic can silently weaken authentication, authorization, and data protection.
+Manual review and static analysis struggle to meaningfully scale in AI-driven development environments.
+Runtime validation through dynamic testing is tech-agnostic and helps confirm which vulnerabilities are actually exploitable.
+Invicti’s DAST-first platform approach allows teams to prioritize real risks and secure AI-generated applications without slowing development.
+What is vibe coding?
+Vibe coding refers to building applications primarily through AI-driven conversational development workflows rather than writing code manually. Developers describe the desired functionality using prompts that AI tools then use to generate the underlying application logic, APIs, integrations, GUI, and sometimes entire systems.
+Modern AI coding assistants and platforms can now generate full backend services, frontend components, database schemas, API integrations, deployment configurations, and more. All this can greatly accelerate development – a feature that once required days of coding can sometimes be produced in minutes through iterative prompting.
+However, this shift also changes how applications are created. Developers increasingly orchestrate and refine AI-generated code instead of writing every line themselves. While this approach improves productivity, it also means that large portions of an application may never receive the same level of human review that traditional development processes assumed.
+Why vibe-coded apps introduce new security risks
+The main security challenge introduced by vibe coding is scale. AI coding tools can generate thousands of lines of code in a single session and modify application behavior through repeated prompts. It’s the most prominent of several risk factors:
+Large volume of generated code: AI tools can create entire applications quickly, increasing the number of potential vulnerabilities just through the sheer volume of code produced.
+Reduced human review: Developers will often rely on generated code and treat it as a black box without fully inspecting it line by line.
+Applications also built by non-developers: Vibe-coded software can be built completely outside engineering teams and their established testing and review practices.
+Implicit assumptions in prompts: Security requirements are rarely specified in developer prompts and may be only partially defined or misinterpreted if present.
+Rapid iteration cycles: Across subsequent iterations, prompts can alter authentication flows, API logic, or access controls without obvious changes in the surrounding code.
+The key issue is not that AI consistently produces insecure code, because it doesn’t. Instead, the risk arises because AI-generated code is much more likely to be deployed without comprehensive verification.
+When development speed increases dramatically, traditional code-level security processes – and especially manual code review – can no longer keep up.
+Common security vulnerabilities in vibe-coded applications
+Despite differences in languages and frameworks, AI-generated applications tend to exhibit recurring categories of security weaknesses. Invicti’s own large-scale
+analysis of more than 20,000 vibe-coded applications
+showed that some of these issues are not traditional coding errors but insecure patterns introduced by how models generate configuration values, credentials, and application structures.
+Insecure transport and configuration
+Configuration issues frequently appear in AI-generated projects, particularly when infrastructure or deployment settings are generated automatically. Examples include missing rate limiting, debug modes enabled in production, permissive CORS settings, and exposed exception messages or stack traces.
+Automated tools often flag large numbers of these issues in AI-generated code, though many turn out to be false positives. This reflects a broader challenge with testing vibe-coded applications: static tools may struggle to interpret generated code accurately, while configuration issues may only become visible during runtime testing.
+Authentication failures
+Authentication logic can also be inconsistent in AI-generated applications, especially when login flows, APIs, and backend services are generated through multiple prompts. Common issues include incomplete authentication checks, endpoints accessible without authentication, inconsistent authentication enforcement across APIs, and improperly validated authentication tokens.
+These weaknesses may not be immediately obvious in code review but can expose critical functionality if left unchecked.
+Authorization and access control flaws
+Authorization errors frequently occur when AI-generated components implement access control logic differently across routes or services. Typical problems include broken object-level authorization (
+BOLA
+), missing role-based access restrictions, overly permissive internal service access, and inconsistent authorization checks across endpoints.
+These flaws can allow attackers to access data belonging to other users or perform actions without the required privileges.
+Predictable secrets and credentials
+One of the most consistent findings in large-scale research is the reuse of predictable secrets and credentials in generated applications.
+LLMs frequently generate configuration values such as JWT signing keys, API secrets, or application keys using patterns seen in training data. As a result, the same values appear repeatedly across many applications. Examples include
+supersecretkey
+,
+secret123
+,
+supersecretjwt
+, and
+your-secret-key-change-in-production
+.
+Similarly, generated applications often include common login credentials intended for testing or demonstration, such as
+user@example.com:password123
+and
+admin@example.com:password
+.
+If these secrets or credentials remain in production systems, attackers may be able to forge authentication tokens, sign their own tokens, or gain unauthorized access with minimal effort.
+Predictable endpoints and exposed functionality
+AI-generated applications also tend to create highly predictable endpoint structures. Common examples include
+/login
+,
+/auth/login
+,
+/register
+,
+/swagger
+,
+/docs
+, and
+/graphql
+.
+While these endpoints are not inherently insecure, they do make reconnaissance easier for attackers and can expose APIs, documentation interfaces, or authentication flows that were not intended to be publicly accessible.
+Codebase-level vulnerabilities
+“Traditional” vulnerabilities can still appear in AI-generated code, including injection flaws such as
+SQL injection
+,
+command injection
+, or
+cross-site scripting (XSS)
+vulnerabilities. Supply-chain issues caused by pulling in insecure third-party dependencies are a particular risk because AI tools may introduce libraries with little or no user input.
+Modern LLMs are improving at generating code that avoids obvious issues such as SQL injection (especially when compared to
+early code assistants
+), but vulnerabilities can still emerge when generated components interact at runtime or when security controls are applied inconsistently across the application.
+The real problem with AI-generated code is unpredictability
+The biggest challenge in securing AI-generated applications is not simply the number of vulnerabilities but the unpredictability of the generated logic.
+AI models may produce code that appears logically sound and passes static checks while still containing subtle security flaws. A single missing condition or altered trust boundary can bypass critical protections such as authentication checks or data access restrictions.
+Some examples include:
+Authorization logic implemented in one API route but omitted in another
+Authentication checks applied in some execution paths but not others
+Input validation generated inconsistently across modules
+Because AI-generated code is typically assembled and revised through multiple prompts over multiple sessions, its internal reasoning may be inconsistent or incomplete.
+This unpredictability means that reading or analyzing the code alone does not always reveal how the application will behave in real-world scenarios. Security teams must therefore validate behavior rather than relying solely on assumptions about the generated logic.
+Why traditional security reviews fail for vibe-coded apps
+Traditional application security processes assume that developers understand the structure and intent of the code they are reviewing. In AI-driven development environments, that assumption becomes harder to maintain.
+When AI tools generate large volumes of code rapidly, several challenges emerge:
+Development teams may not fully review every generated component
+Pull-request reviews cannot keep pace with AI-generated changes
+Generated code may contain repeated or inconsistent logic
+Application behavior may evolve across prompt iterations rather than structured commits
+Entire apps can be built outside established engineering workflows
+Static analysis tools can help identify some potential issues in source code, but they still rely on the ability to reason about the structure and intent of that code. As
+Invicti research
+has shown, SAST tools can have a particularly hard time analyzing AI-generated code, possibly because it is structurally different from what a human would write.
+Many critical security problems only become visible when the application is running and responding to real inputs, and this is especially true for opaque AI-generated projects. As a result, security validation increasingly needs to focus on runtime behavior: observing what the application actually exposes, processes, and returns when interacting with users or external systems.
+A modern security model for vibe-coded applications
+AI-assisted development fundamentally changes how applications must be secured. When large portions of code are generated automatically and modified through prompts, security processes that rely on understanding and reviewing every line of code no longer scale. Instead, security must focus on independent validation of the running application.
+Treat generated code as untrusted
+AI-generated code should be treated similarly to third-party code: useful but not inherently trustworthy. Generated components may contain inconsistent validation logic, incomplete authorization checks, or placeholder secrets copied from training data.
+Where possible, critical security controls should be enforced outside the application code, for example through:
+Centralized identity and access management
+API gateways enforcing authentication and rate limiting
+Network policies restricting service-to-service access
+External enforcement reduces the impact of potential logic gaps in generated code.
+Replace review-heavy security with validation pipelines
+Manual code review becomes less effective or wholly impractical when AI tools can generate large volumes of code rapidly. Instead of relying primarily on reviews, security should be embedded into automated validation pipelines. Practical approaches include:
+Integrating dynamic security testing into CI/CD pipelines
+Scanning every build or deployment candidate
+Testing staging environments that reflect production behavior
+This allows security testing to scale with AI-driven development velocity.
+Continuously discover the attack surface
+Prompt-driven development can introduce new APIs, endpoints, or services without obvious changes to the surrounding codebase. Security teams therefore need continuous visibility into exposed functionality. This includes identifying:
+Newly generated API endpoints
+Undocumented routes or services
+Exposed API documentation interfaces
+Administrative or debugging endpoints
+Automated discovery and scanning can help ensure newly generated functionality is tested before attackers find it.
+Validate secrets and configuration automatically
+Research into vibe-coded applications shows that LLMs frequently generate predictable secrets and credentials, often copied from training examples. Organizations should implement automated checks that:
+Detect weak or known secrets in configuration files
+Identify default credentials or placeholder values
+Validate token signing keys and authentication settings
+Ensure secrets are not exposed in responses or logs
+Such checks help prevent common AI-generated security mistakes from reaching production.
+Test application behavior instead of assuming intent
+AI-generated code may appear correct but behave inconsistently across different execution paths. Authentication, authorization, or validation logic may be present in some routes but missing in others. Security testing should therefore focus on runtime behavior to identify issues such as authentication bypasses, authorization failures across APIs, injection vulnerabilities triggered through unexpected inputs, and exposed functionality reachable without proper access control.
+Testing applications from the outside – as attackers would interact with them – helps to uncover exploitable vulnerabilities even when the underlying codebase is generated, complex, or constantly changing.
+How Invicti helps to secure vibe-coded applications
+Modern AppSec tools must be able to operate independently of how applications are built. Whether code is written manually or generated through AI prompts or any combination of the two, security testing needs to validate the behavior of the running application.
+Invicti approaches this challenge with a
+DAST-first
+application security platform designed to detect and validate vulnerabilities in real-world application environments.
+Finding vulnerabilities introduced by AI-generated code
+Invicti detects vulnerabilities that commonly appear in AI-generated applications, including:
+Injection vulnerabilities such as SQLi, XSS, and command injection
+Authentication and authorization failures
+Sensitive data exposure
+Execution paths that could lead to
+remote code execution (RCE)
+Because testing occurs against the running application, it remains effective regardless of which programming language, framework, or AI coding tool was used.
+Proof-based validation eliminates guesswork
+Security teams often struggle with noisy vulnerability reports that require manual investigation before remediation can begin.
+Invicti addresses this problem through proof-based scanning, which confirms the exploitability of many vulnerabilities by safely demonstrating the impact during testing and delivering a proof of exploit. This approach reduces false positives and allows teams to focus on confirmed security issues rather than theoretical findings.
+Runtime testing without code review
+Instead of analyzing source code alone, Invicti tests applications and APIs from the outside by interacting with them in the same way an attacker would.
+This approach allows security teams to identify real vulnerabilities even when code is generated automatically or changes frequently. It also removes the need to inspect thousands of AI-generated lines of code to understand whether a vulnerability is exploitable.
+Continuous scanning for continuously changing apps
+AI-assisted development increases release frequency and accelerates deployment cycles.
+Invicti integrates into CI/CD pipelines to enable continuous security testing throughout the development lifecycle. By validating each new build or deployment, security teams can maintain visibility into application risk even as AI-generated changes occur rapidly.
+Best practices for securing vibe-coded applications
+Treat AI-generated code as untrusted by default.
+Enforce runtime security testing before deployment.
+Scan web applications and APIs in a continuous process.
+Focus on exploitability instead of theoretical code issues.
+Combine human oversight with automated validation.
+The future of vibe-coded app security
+AI-generated applications are likely to become a standard part of modern software development rather than a niche practice, with vibe coding security becoming just one aspect of broader
+AI security concerns
+.
+As development workflows evolve, application security will need to adapt by shifting from code inspection toward continuous runtime validation, prioritizing vulnerabilities that attackers can actually exploit, integrating automated testing into every stage of the deployment pipeline, and maintaining clear visibility into increasingly dynamic application environments.
+In this model, AppSec teams move away from reviewing every line of code and instead focus on continuously validating that running applications behave securely as development accelerates.
+Final thoughts: How to secure AI-generated applications without slowing innovation
+Vibe coding changes how software is built, but it should not force organizations to accept unknown security risks.
+When applications can be generated, modified, and deployed within minutes, security practices must shift from reviewing code to validating behavior. By testing applications as they run, organizations can identify real vulnerabilities, prioritize remediation, and maintain visibility into risk even as development accelerates.
+To see how continuous, proof-based security testing can help secure your AI-generated applications without slowing down development or compromising on security,
+request a demo
+of the
+Invicti Application Security Platform
+.
+
+A vibe-coded application is software created primarily or exclusively through AI-driven conversational coding workflows. Developers describe functionality in prompts, and AI tools generate the underlying application logic instead of humans writing every line of code manually.
+Not necessarily, but they do introduce new risks due to the speed and scale of AI-generated code as well as the reduced level of manual review that typically accompanies automated code generation.
+AI coding tools can generate tens of thousands of lines of code in a short time. Reviewing that volume of generated code thoroughly is often impractical, especially when code changes frequently through iterative prompts. AI-generated code can also be harder to read and follow when compared to human-created code.
+Dynamic application security testing (DAST) analyzes the behavior of running applications to identify vulnerabilities that attackers could exploit. This approach validates security regardless of how the code was written, where it lives, or what tech stack it uses, which is especially valuable for AI-generated apps.
+Invicti provides a DAST-first unified AppSec platform that helps secure AI-generated applications by scanning running web apps and APIs, detecting vulnerabilities introduced by generated code, and confirming exploitability using proof-based dynamic testing.

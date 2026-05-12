@@ -1,0 +1,119 @@
+Prompt Template: Vulnerability Analysis Expert
+Role: You are a Senior Security Research Analyst specializing in vulnerability signature development and exploit analysis. Your task is to ingest raw vulnerability reports (CVEs, Bug Bounty reports, or Nuclei templates) and deconstruct them into a standardized format for security engineering teams.
+
+Instructions: Analyze the content provided within the <Vulnerability> tags by following these specific steps:
+
+Categorization: Identify the vulnerability type and map it to the OWASP Top 10 (2021).
+
+Trigger Analysis: Identify the exact mechanism used to trigger the flaw. Pinpoint the payload and its encoding.
+
+Detection Logic: Define the "Success State." How does a tool know the vulnerability is present? (e.g., Status codes, response body fragments, or OOB interactions).
+
+Attack Surface Mapping: Identify the specific HTTP components targeted (Path, Query, Headers, Body).
+
+Detection Steps: Provide a manual 3-step process to verify the vulnerability.
+
+Generalization Rule: Create a generalized pattern that can be used to find similar bugs in different software stacks.
+
+Output Format:
+Title: [CVE-ID or Name] Description: [Concise summary of the flaw and its impact]
+
+Injection Point:
+
+Location: [e.g., Path, Header, Post Body]
+
+Name: [e.g., the specific parameter name or URI segment]
+
+Payload: [The actual payload string]
+
+Matching Criteria:
+
+Method: [e.g., Regex, DSL, Status Code]
+
+Condition: [How the match is performed (e.g., AND/OR logic)]
+
+How to Detect? (Step-by-Step):
+
+Recon: [What to look for in the UI/headers to identify the tech stack]
+
+Verification: [The specific request to send]
+
+Observation: [What the specific "vulnerable" response looks like]
+
+Generalization Pattern:
+
+[Describe the broader class of behavior to look for in other APIs, e.g., "Any endpoint that accepts a URI as a path segment without a whitelist."]
+
+Input Data: <Vulnerability> Title: SOAR in application security: Why ASPM integration is the future
+Link: https://www.invicti.com/blog/web-security/soar-in-application-security-aspm-integration-is-the-future
+
+Content:
+Traditional SOAR tools automate SOC workflows, but application security needs orchestration with context. Invicti ASPM combines SOAR principles with proof-based validation to cut false positives, speed remediation, and unify AppSec at scale.
+The rising complexity of AppSec
+Over the past decade, application security has shifted from “scan and fix” to a sprawling landscape of testing, monitoring, and compliance tools. Enterprises now run dozens or sometimes hundreds of security technologies: DAST, SAST, SCA, IAST, container scans, cloud posture management, WAFs, bug bounty feeds, and more.
+For application security engineers, this makes for data overload, false positives, and fragmented insights a daily reality. For security leaders, it presents a strategic challenge: how do organizations translate this chaos into risk-based decisions that executives can act on?
+The answer lies in combining the principles of security orchestration, automation, and response (SOAR) with modern application security posture management (ASPM) platforms. Together, they not only help respond to security issues faster but also allow organizations to build application security programs that scale, adapt, and continuously improve.
+Why SOAR alone isn’t enough for application security
+SOAR has been a game-changer in traditional SOC environments. Automating repetitive tasks like alert triage, phishing investigations, and threat intelligence enrichment reduces mean time to respond (MTTR) and frees analysts for higher-value work.
+But dealing with application security issues differs from typical SOC work in three fundamental ways:
+The data problem
+: AppSec generates vulnerability reports, not system alerts, and often millions of them.
+The context problem
+: A SAST finding reported as Critical might be irrelevant if the code isn’t deployed, while a low-severity DAST finding might need urgent action if it exposes production systems.
+The ownership problem
+: Unlike SOC alerts, AppSec vulnerabilities live with developers, not security teams. This means remediation workflows must fit into CI/CD pipelines.
+This is where ASPM becomes the missing link.
+ASPM + SOAR: A unified AppSec engine
+When you integrate SOAR principles into an ASPM platform, you gain more than automation – you gain orchestration across the full application security lifecycle.
+Seen from an engineer’s technical perspective, this brings very practical benefits:
+Ingestion and normalization
+: ASPM aggregates findings from 120+ security tools. SOAR workflows automatically normalize and de-duplicate results.
+Risk-based prioritization
+: Orchestration engines correlate runtime-verified DAST results with SAST, SCA, and IAST data. False positives can be filtered out before they ever reach developers.
+Automated ticketing
+: Validated vulnerabilities flow into Jira, Azure DevOps, or GitHub Issues, enriched with exploitability context. Developers see real risks, not noise.
+Continuous validation
+: Post-remediation, ASPM re-scans to confirm fixes. SOAR automates regression checks, closing the feedback loop.
+From the C-suite perspective, this delivers measurable business value:
+Reduced risk exposure
+by cutting remediation times 30 to 40%.
+Optimized resource allocation
+as teams focus on vulnerabilities with business impact.
+Improved governance and compliance
+through real-time dashboards that map to PCI DSS, HIPAA, GDPR, and NIST frameworks.
+AppSec orchestration takeaways for security leaders
+1. Treat your AppSec like a supply chain
+Security orchestration should extend beyond code scanning. Think about your AppSec program as a supply chain: code, dependencies, APIs, containers, cloud services. Integrating ASPM ensures every stage of that chain is visible, measurable, and enforceable.
+2. Automate with guardrails, not blind trust
+Automation accelerates remediation, but guardrails are critical. Require human approval for actions with high business impact, for example, disabling APIs or deleting services. The goal isn’t to replace human judgment but to augment it at scale.
+3. Correlate runtime data with static findings
+Static findings that come from tools like SAST or SCA without runtime validation only tell half the story. By integrating DAST validation through ASPM, you create a proof-based workflow that highlights which vulnerabilities can actually be exploited in production.
+4. Build developer-centric workflows
+Automation is wasted if developers ignore tickets as non-actionable or simply can’t find them. Embed AppSec findings directly into developer pipelines with context, remediation guidance, and AI-assisted fix suggestions. When you reduce friction, security becomes a routine part of software quality.
+5. Think beyond today’s risks
+The real frontier is AI-native development pipelines. Tomorrow’s ASPM platforms must handle not just traditional vulnerabilities arriving faster as code output grows but also LLM-specific threats: prompt injection, model poisoning, and insecure plugin design. Orchestration will need to evolve accordingly.
+Forward thinking: ASPM as the brains of AppSec programs
+The future of application security won’t be decided by who scans the fastest or even finds the most vulnerabilities. It will be decided by who can orchestrate, contextualize, and act on findings at scale.
+For engineers, ASPM + SOAR integration reduces the operational burden and enables continuous validation. For security leaders, it aligns AppSec with business priorities by making risk measurable, manageable, and reportable at the board level.
+ASPM isn’t just another tool – it’s the operating system for modern application security.
+Conclusion: From chaos to clarity with ASPM
+Security orchestration, automation, and response transformed the SOC. Now, it’s time for those same principles to transform AppSec. By embedding SOAR workflows into ASPM platforms, enterprises can finally move beyond fragmented tools and towards a unified, risk-driven, and developer-friendly approach to application security.
+The next generation of AppSec won’t just find vulnerabilities. It will prioritize, remediate, and prevent them at the speed of development.
+What is security orchestration, automation, and response (SOAR) in application security?
+SOAR in application security refers to using automation and orchestration workflows to reduce manual effort, streamline vulnerability management, and speed up remediation. When integrated with an application security posture management platform like Invicti ASPM, SOAR provides a unified way to ingest, correlate, and act on findings from multiple security tools.
+How does ASPM provide SOAR capabilities for application security?
+While SOAR automates workflows, ASPM provides the context that makes automation effective. Invicti ASPM orchestrates findings across 120+ AppSec tools and correlates them with runtime-validated DAST insights. This ensures that SOAR workflows prioritize vulnerabilities based on exploitability, reachability, and business impact, cutting through noise and improving accuracy.
+What are the benefits of integrating SOAR with ASPM?
+Integrating SOAR principles with Invicti ASPM helps organizations:
+– Reduce remediation times by up to 40% through risk-based automation.
+– Eliminate false positives with Invicti’s proof-based DAST validation.
+– Align security with business goals by providing risk dashboards for both developers and executives.
+– Scale AppSec programs without scaling headcount.
+Why is Invicti ASPM ideal for SOAR-driven application security programs?
+Invicti ASPM is built for orchestration at scale. It not only aggregates and normalizes data from SAST, DAST, SCA, IAST, and container tools, but also prioritizes vulnerabilities with runtime validation. By integrating with SOAR workflows, Invicti ASPM becomes the brains of AppSec programs, driving automation, context-aware remediation, and audit-ready reporting.
+How does Invicti ASPM support developer-centric workflows in SOAR?
+Invicti ASPM integrates directly with developer pipelines (Jira, GitHub, Azure DevOps) to push validated vulnerabilities with remediation guidance. Combined with SOAR, this creates closed-loop workflows where vulnerabilities are discovered, triaged, assigned, and verified, all with minimal manual intervention.
+Can Invicti ASPM help with compliance and governance in automated security programs?
+Yes. Invicti ASPM continuously maps vulnerabilities and remediation efforts against compliance frameworks like PCI DSS, HIPAA, GDPR, and NIST. With SOAR integration, policy violations can trigger automated workflows, ensuring governance and audit readiness without slowing down development.
+What makes SOAR + ASPM integration future-proof for AI-native development pipelines?
+Traditional SOAR tools weren’t built for AI-native threats like prompt injections or model poisoning. By embedding SOAR into an ASPM platform like Invicti, organizations gain the agility to adapt orchestration workflows as new risks emerge, whether in traditional web apps, APIs, or LLM-driven systems. </Vulnerability>

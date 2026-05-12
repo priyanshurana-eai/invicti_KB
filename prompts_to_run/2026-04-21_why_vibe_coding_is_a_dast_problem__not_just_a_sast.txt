@@ -1,0 +1,131 @@
+Prompt Template: Vulnerability Analysis Expert
+Role: You are a Senior Security Research Analyst specializing in vulnerability signature development and exploit analysis. Your task is to ingest raw vulnerability reports (CVEs, Bug Bounty reports, or Nuclei templates) and deconstruct them into a standardized format for security engineering teams.
+
+Instructions: Analyze the content provided within the <Vulnerability> tags by following these specific steps:
+
+Categorization: Identify the vulnerability type and map it to the OWASP Top 10 (2021).
+
+Trigger Analysis: Identify the exact mechanism used to trigger the flaw. Pinpoint the payload and its encoding.
+
+Detection Logic: Define the "Success State." How does a tool know the vulnerability is present? (e.g., Status codes, response body fragments, or OOB interactions).
+
+Attack Surface Mapping: Identify the specific HTTP components targeted (Path, Query, Headers, Body).
+
+Detection Steps: Provide a manual 3-step process to verify the vulnerability.
+
+Generalization Rule: Create a generalized pattern that can be used to find similar bugs in different software stacks.
+
+Output Format:
+Title: [CVE-ID or Name] Description: [Concise summary of the flaw and its impact]
+
+Injection Point:
+
+Location: [e.g., Path, Header, Post Body]
+
+Name: [e.g., the specific parameter name or URI segment]
+
+Payload: [The actual payload string]
+
+Matching Criteria:
+
+Method: [e.g., Regex, DSL, Status Code]
+
+Condition: [How the match is performed (e.g., AND/OR logic)]
+
+How to Detect? (Step-by-Step):
+
+Recon: [What to look for in the UI/headers to identify the tech stack]
+
+Verification: [The specific request to send]
+
+Observation: [What the specific "vulnerable" response looks like]
+
+Generalization Pattern:
+
+[Describe the broader class of behavior to look for in other APIs, e.g., "Any endpoint that accepts a URI as a path segment without a whitelist."]
+
+Input Data: <Vulnerability> Title: Why Vibe Coding is a DAST Problem, Not Just a SAST Problem
+Link: https://www.invicti.com/blog/web-security/why-vibe-coding-is-a-dast-problem-not-just-a-sast-problem
+
+Content:
+AI-powered vibe coding is changing how applications are built – and how they fail. Teams can now generate features, APIs, and even full applications in hours, but the assumptions behind traditional security testing have not kept pace. Many organizations still lean heavily on static analysis, both conventional and LLM-powered, even though many exploitable risks only emerge once applications are running.
+‍
+This is why vibe coding introduces a strong runtime security challenge – one that DAST is uniquely positioned to address.
+Key takeaways
+AI-generated code is now being produced faster than existing code review and static security testing approaches can handle.
+Static analysis remains a useful first step but is noisy, struggles with machine-generated code, and cannot validate real-world exploitability.
+Runtime testing provides a clearer view of attacker-reachable vulnerabilities, regardless of the tech stack or code origin.
+A DAST-first approach helps reduce noise and prioritize meaningful risk through scalable and automated testing.
+Centralized visibility and correlation across all security scanners is critical as AI-driven development continues to accelerate.
+What is vibe coding in modern software development?
+Vibe coding refers to building applications mostly or exclusively by prompting AI tools to generate code, logic, and even architectural elements. Instead of writing every line manually, developers guide outcomes and refine them iteratively.
+This approach dramatically increases development speed and lowers the barrier to entry. At the same time, it changes how much developers understand about the systems they are building.
+As Invicti Chief Architect Dan Murphy explains, this shift is not incremental: “Vibe coding has democratized software development. We’re going to see a very viable path for more people to create an app that works and looks good and feels good – at least if you’re only interested in shipping something fast.”
+The tradeoff is that speed and accessibility can and do outpace validation and oversight.
+Why vibe coding changes the security equation
+Traditional application security practices assume that code is written deliberately, reviewed carefully, and tested systematically. Vibe coding deliberately disrupts each of these assumptions.
+Generated code can quickly exceed what teams can realistically review. Logic may appear sound while introducing subtle flaws in authentication, authorization, or data handling. Applications also evolve rapidly, with changes introduced through prompts rather than structured commits.
+Dan Murphy describes the imbalance clearly: “We have supercharged the engine of the car without upgrading the brakes. Our traditional checks aren’t scaling at the same pace.”
+The result is not just more code, but more uncertainty about how that code behaves in production.
+Where SAST falls short with AI-generated code
+Static application security testing continues to play an important role, especially for identifying insecure patterns and known weaknesses early in development. However, its effectiveness depends on stable, understandable code structures.
+AI-generated applications challenge that assumption. Code can be inconsistent, rapidly changing, and stitched together from multiple generated fragments. Static tools analyze these inputs but cannot fully account for how components interact once deployed.
+Invicti research into vibe-coded application security
+found that SAST tools return an unusually high proportion of false positive results when faced with purely AI-generated code.
+This may lead to large volumes of findings with limited context, where teams are left triaging potential issues without clear insight into which ones represent real risk. This limitation does not make SAST redundant, but it does sharply outline its intended scope.
+Why vibe coding is fundamentally a runtime problem
+Many of the most relevant risks in vibe-coded applications emerge only during execution. Authentication flows may behave differently under edge conditions, APIs may expose unintended data paths, and input validation may fail under specific payloads.
+Dan Murphy highlights this distinction directly: “I’m actually less worried about the issues that are detectable by SAST and more about the runtime and contextual ones.” He goes on to emphasize that risk often appears only in operational context, once the application is deployed and interacting with real environments.
+This aligns closely with how attackers operate – by probing running systems rather than analyzing source code. Understanding behavior under real conditions becomes essential.
+What DAST reveals that SAST cannot
+Dynamic application security testing evaluates applications from the outside in, focusing on how they behave under real-world conditions. This makes it particularly effective for identifying vulnerabilities tied to execution context.
+DAST can uncover issues in authentication flows, API interactions, configurations, and client-side behavior that are difficult or impossible to detect statically. Crucially, it also helps validate whether a vulnerability is actually exploitable, which improves prioritization and reduces noise.
+In environments shaped by AI-generated code, this kind of validation provides a more reliable picture of risk. It shifts the focus from theoretical exposure to observable attack paths.
+From detection to prioritization: Why DAST-first matters
+As application volume and complexity increase, prioritization, not detection, becomes the main challenge. Security teams need to focus on what can be exploited, not just what might need a closer look.
+A
+DAST-first approach
+supports this by emphasizing validated findings. Instead of treating all vulnerabilities equally, teams can concentrate on issues that are reachable and impactful in real conditions.
+This approach also directly complements static analysis. When findings are correlated and validated against runtime behavior, teams gain a clearer understanding of what requires immediate attention.
+Scaling visibility with ASPM in AI-driven development
+Even with effective testing, visibility becomes harder as applications multiply and evolve rapidly. This is where
+application security posture management (ASPM)
+plays a key role.
+ASPM centralizes insights across applications, APIs, and vulnerabilities to help teams track risk and prioritize remediation. In environments driven by AI-assisted development, this level of visibility is essential to avoid blind spots.
+By combining runtime testing data with broader context, organizations can maintain control over an expanding and constantly changing attack surface.
+Connecting the dots: From experimental AI to very practical AppSec concerns
+The shift introduced by vibe coding is not limited to development practices – it requires changes in how security is applied. Testing strategies need to reflect how applications are actually built and deployed today.
+This means placing greater emphasis on runtime validation, improving prioritization, and maintaining centralized visibility. Without these adjustments, security processes risk falling behind the pace of development.
+Where Invicti fits in a DAST-first AppSec strategy
+Invicti’s approach reflects these requirements by placing DAST at the center of application security testing. Scanning capabilities on the Invicti Platform focus on identifying exploitable vulnerabilities in running applications and APIs, which helps teams reduce noise and focus on real risk.
+Proof-based scanning strengthens this by validating many findings automatically and giving developers confidence that reported issues are actually actionable and need fixing.
+At the platform level, Invicti combines
+DAST
+,
+SAST
+,
+API security
+, and additional built-in scan engines with ASPM to provide unified visibility and risk-based prioritization. This is particularly valuable in AI-driven environments where applications change frequently.
+The addition of
+DAST-to-SAST correlation
+further improves accuracy by linking code-level findings with runtime validation. This unique Invicti feature supports more efficient remediation by connecting what the code suggests with what the application actually does.
+Actionable insights for securing vibe-coded applications
+Treat AI-generated code as untrusted and validate it through runtime testing.
+Use DAST to continuously assess applications and APIs in real conditions.
+Prioritize vulnerabilities based on exploitability and business impact.
+Correlate static and dynamic findings to improve accuracy and reduce noise.
+Maintain centralized visibility across assets and risks with ASPM.
+Final thoughts: Securing applications at the speed of AI development
+Vibe coding represents a meaningful shift in how software is created. As development accelerates, the gap between code generation and security validation becomes more pronounced.
+Addressing this gap requires a stronger focus on runtime behavior, validated risk, and unified visibility. A DAST-first approach provides a practical way to align security with how modern applications are actually built and deployed.
+To see how this works in practice,
+explore the Invicti Platform
+and its approach to DAST-first application security, which includes runtime validation, proof-based results, and unified visibility across your application environment.
+Request a demo
+to see it all at work in your AI-accelerated application workflows.
+
+Yes. SAST helps identify insecure coding patterns and early-stage issues. However, it does not provide insight into how an application behaves at runtime, so it should be complemented with dynamic testing.
+Because many vulnerabilities depend on runtime behavior and context. DAST evaluates how applications respond to real inputs and interactions, which makes it well-suited to identify exploitable issues in AI-generated code.
+Not entirely, since the two address different aspects of application security. Code-level analysis using SAST and LLM-powered tools is valuable for early detection, while DAST validates real-world behavior. Using them together provides more complete coverage.
+ASPM provides a centralized view of applications, vulnerabilities, and risk. This helps teams prioritize remediation and maintain visibility as development speed and complexity increase, which is especially important at the high velocity of AI-assisted coding.
+As delivered on the Invicti Platform, DAST-SAST correlation links code-level insights with runtime validation. For correlated issues, this greatly reduces false positives, improves prioritization, and helps developers quickly isolate and fix issues that have real impact. </Vulnerability>

@@ -1,0 +1,148 @@
+Prompt Template: Vulnerability Analysis Expert
+Role: You are a Senior Security Research Analyst specializing in vulnerability signature development and exploit analysis. Your task is to ingest raw vulnerability reports (CVEs, Bug Bounty reports, or Nuclei templates) and deconstruct them into a standardized format for security engineering teams.
+
+Instructions: Analyze the content provided within the <Vulnerability> tags by following these specific steps:
+
+Categorization: Identify the vulnerability type and map it to the OWASP Top 10 (2021).
+
+Trigger Analysis: Identify the exact mechanism used to trigger the flaw. Pinpoint the payload and its encoding.
+
+Detection Logic: Define the "Success State." How does a tool know the vulnerability is present? (e.g., Status codes, response body fragments, or OOB interactions).
+
+Attack Surface Mapping: Identify the specific HTTP components targeted (Path, Query, Headers, Body).
+
+Detection Steps: Provide a manual 3-step process to verify the vulnerability.
+
+Generalization Rule: Create a generalized pattern that can be used to find similar bugs in different software stacks.
+
+Output Format:
+Title: [CVE-ID or Name] Description: [Concise summary of the flaw and its impact]
+
+Injection Point:
+
+Location: [e.g., Path, Header, Post Body]
+
+Name: [e.g., the specific parameter name or URI segment]
+
+Payload: [The actual payload string]
+
+Matching Criteria:
+
+Method: [e.g., Regex, DSL, Status Code]
+
+Condition: [How the match is performed (e.g., AND/OR logic)]
+
+How to Detect? (Step-by-Step):
+
+Recon: [What to look for in the UI/headers to identify the tech stack]
+
+Verification: [The specific request to send]
+
+Observation: [What the specific "vulnerable" response looks like]
+
+Generalization Pattern:
+
+[Describe the broader class of behavior to look for in other APIs, e.g., "Any endpoint that accepts a URI as a path segment without a whitelist."]
+
+Input Data: <Vulnerability> Title: DAST vs RASP: Why proactive detection beats reactive defense alone
+Link: https://www.invicti.com/blog/web-security/dast-vs-runtime-application-self-protection-rasp
+
+Content:
+Dynamic application security testing (DAST) and runtime application self-protection (RASP) address risk at different stages: DAST proactively finds and validates exploitable vulnerabilities before release, while RASP mitigates attacks in production. A DAST-first approach provides broad, verified coverage and supports root-cause fixes, with RASP adding complementary runtime resilience.
+Key takeaways
+DAST and RASP serve complementary roles in the application security ecosystem.
+DAST is proactive, identifying vulnerabilities before release, while RASP is reactive, blocking attacks at runtime.
+DAST enables developers to fix root causes, while RASP only mitigates specific live threats.
+For modern, scalable AppSec, a DAST-first strategy provides broad visibility and verified results, with RASP adding runtime resilience.
+DAST vs. RASP: What’s the difference?
+Application security isn’t a one-tool job. As threats become more complex and development moves faster, teams are evaluating which tools to use and when. Two that often get compared are DAST (dynamic application security testing) and RASP (runtime application self-protection). While they both aim to reduce application risk, they do so in very different ways and at different levels.
+DAST: Detection and remediation before deployment
+DAST
+simulates attacker behavior by launching automated mock attacks against a running version of your application, usually in a staging or QA environment. Its goal is to uncover real, exploitable vulnerabilities like SQL injection, cross-site scripting, and business logic flaws, before attackers find them.
+Because DAST interacts with the app from the outside (without source code access), it effectively mimics the actions of a real-world threat actor under controlled conditions, making it highly effective at surfacing runtime issues during development and testing phases. Mature DAST tools such as Invicti can highlight provably exploitable issues that need to be prioritized.
+LEARN MORE:
+Top DAST Tools for 2026
+RASP: Behavior-based protection at runtime
+RASP lives inside the application, typically as a runtime agent. Its job is to monitor and respond to threats as they happen, identifying malicious behavior based on how the app behaves under attack.
+RASP can detect unexpected payloads, block unauthorized actions, or even terminate suspicious sessions. It offers a last line of defense for live applications and can even help mitigate some zero-day exploits by detecting and blocking runtime anomalies. RASP tools need to walk a fine line between stopping actual attacks and blocking valid application behaviors.
+Use case comparison: DAST and RASP
+To understand where each tool fits, consider this side-by-side breakdown:
+DAST
+RASP
+When it’s used
+Typically pre-production
+Production
+Primary role
+Vulnerability detection
+Real-time anomaly detection and threat mitigation
+Requires app modifications?
+No
+Yes (instrumentation or embedded runtime agent)
+Risk coverage
+Broad and proactive
+Live runtime threats
+Best for
+Reducing risk before release
+Mitigating incoming threats after deployment
+DAST gives teams the insight needed to build and release more secure software. RASP acts as a failsafe when unknown or unpatched issues are exploited in the wild.
+Why DAST is foundational to application security
+There’s a very good reason why modern AppSec programs start with DAST: it’s where security becomes proactive, not reactive.
+Find and fix, not just block
+The biggest value of DAST is its ability to identify runtime vulnerabilities at earlier stages of the
+software development life cycle
+(SDLC). Rather than trying to stop attack attempts when the app is already running, like RASP does, DAST helps development teams uncover and remediate root causes to eliminate security gaps that attackers could then exploit.
+Technology-agnostic coverage
+DAST tools like Invicti perform black-box testing, so they don’t require agents, instrumentation, or access to source code. This makes them ideal for scanning across architectures, languages, and platforms, from monolithic legacy systems to modern microservices and APIs. No matter your stack, DAST can probe it for weaknesses, just like an attacker would.
+CI/CD and DevSecOps-ready
+A good DAST fits naturally into DevSecOps workflows. Invicti in particular comes with out-of-the-box integrations for tools like Jenkins, GitHub Actions, and GitLab CI/CD, so it can automatically scan builds and push results directly into ticketing systems like Jira. This ensures vulnerabilities are discovered and addressed without slowing down delivery.
+Proof-based accuracy with Invicti
+Invicti’s DAST engine uses proof-based scanning to safely exploit many vulnerability classes and extract proof. For confirmed issues, there’s no need to estimate probabilities because the tool demonstrates real, reproducible exploits, so your team knows exactly what’s at risk and how to fix it.
+This cuts through the uncertainty of false positives while also building trust between security and development.
+When RASP adds value
+While DAST provides broad coverage and risk reduction that starts already in development, RASP shines in the runtime environment, especially when the app is facing unknown threats that security testing can’t fully address.
+Real-time threat mitigation
+The strength of RASP lies in its ability to react immediately to suspicious activity. It inspects inputs, monitors control flow, and blocks attacks as they happen, sometimes stopping exploits that weren’t known at the time of testing and deployment. This makes RASP especially valuable during incidents and for zero-day vulnerabilities that are known to be actively exploited.
+Legacy and third-party code protection
+Sometimes, you can’t fix the code, even if you know there’s a problem. It might be a third-party library or a legacy app that’s risky to patch. In these cases, RASP in combination with a web application firewall (WAF) acts as a shield to protect assets that can’t be readily fixed. This doesn’t replace long-term remediation, but it does buy time and reduce immediate risk exposure.
+Operational defense layer
+RASP also adds value in environments where operations teams need fine-grained visibility and control. During an active exploit attempt, for example, RASP can generate real-time alerts or halt dangerous requests, giving security teams critical breathing room to respond.
+The case for complementary DAST and RASP
+By now, it should be clear that it’s not a case of DAST
+versus
+RASP but DAST
+and
+RASP. Used together, they support a layered defense strategy where development and operations work hand-in-hand:
+DAST helps teams build secure software by identifying and fixing vulnerabilities before applications are released.
+RASP helps defend apps in production by reacting to unexpected threats that make it through.
+As with WAFs, there’s even a natural feedback loop: DAST findings can inform security hardening in RASP, while RASP telemetry can uncover suspicious behavior that DAST missed, prompting additional scans, tweaks to scan settings, or development changes.
+However, relying solely on runtime protection measures such as RASP can lead to a false sense of security. Blocking a specific attack doesn’t eliminate the underlying issue, it just temporarily cuts off one path leading to it. If the RASP agent fails or an attacker finds a bypass, the underlying application remains vulnerable.
+That’s why DAST is foundational: it helps teams find and fix exploitable issues before it’s too late.
+A DAST-first approach to scalable AppSec
+Invicti’s DAST-first strategy reflects the ongoing shift toward proactive, integrated security. Rather than waiting for incidents to happen and relying purely on runtime defenses to prevent them, it focuses on:
+Dynamic scanning during development and testing
+Delivering validated findings directly to developers
+Integrating with the tools your team already uses
+Building security into the CI/CD process from day one
+This approach doesn’t exclude technologies like RASP or WAFs. In fact, it complements them perfectly, ensuring your AppSec program balances prevention and response, coverage and control.
+By minimizing vulnerabilities before release, Invicti helps you shrink your attack surface and lighten the load on runtime defense layers.
+Final thoughts: Build secure from the start instead of relying on blocking
+Security isn’t just about reacting to threats. It’s also about eliminating exposure to them before they become a problem.
+DAST gives you visibility into real vulnerabilities already during development, while RASP gives you added resilience against attacks in production. But only DAST allows you to find runtime-exploitable issues and fix them at the root, reducing your exposure in production.
+With Invicti’s DAST-first approach, your team can:
+Embed real security into the SDLC
+Focus on proven, exploitable vulnerabilities first
+Ship code with confidence
+Reduce your runtime attack surface before you need to block anything
+What to do next
+Explore Invicti’s DAST capabilities
+See how DAST integrates with your SDLC and CI/CD tools
+Schedule a demo
+and experience proof-based scanning in action
+What is the difference between DAST and RASP?
+DAST tests applications from the outside during development and staging to find exploitable vulnerabilities. RASP protects running applications in production by detecting suspicious behaviors and blocking threats at runtime.
+Do I need both DAST and RASP?
+DAST is foundational for delivering more secure applications and testing them regardless of the underlying tech stacks. RASP combines well with DAST to create a layered defense strategy, but it’s not essential as your first choice if you already have a WAF in place to provide some runtime protection.
+Can DAST replace RASP?
+The two serve different purposes, and neither is a direct replacement for the other. However, if you had to choose just one, DAST is far more flexible in terms of coverage and helps you release software that is more resilient to attacks.
+How is Invicti’s DAST different from competitors?
+Invicti uses proof-based scanning to validate many common vulnerabilities through safe exploitation. This cuts down on false positives and delivers high-confidence results for developers. </Vulnerability>

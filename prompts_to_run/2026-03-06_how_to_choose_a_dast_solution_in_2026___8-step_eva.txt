@@ -1,0 +1,193 @@
+Prompt Template: Vulnerability Analysis Expert
+Role: You are a Senior Security Research Analyst specializing in vulnerability signature development and exploit analysis. Your task is to ingest raw vulnerability reports (CVEs, Bug Bounty reports, or Nuclei templates) and deconstruct them into a standardized format for security engineering teams.
+
+Instructions: Analyze the content provided within the <Vulnerability> tags by following these specific steps:
+
+Categorization: Identify the vulnerability type and map it to the OWASP Top 10 (2021).
+
+Trigger Analysis: Identify the exact mechanism used to trigger the flaw. Pinpoint the payload and its encoding.
+
+Detection Logic: Define the "Success State." How does a tool know the vulnerability is present? (e.g., Status codes, response body fragments, or OOB interactions).
+
+Attack Surface Mapping: Identify the specific HTTP components targeted (Path, Query, Headers, Body).
+
+Detection Steps: Provide a manual 3-step process to verify the vulnerability.
+
+Generalization Rule: Create a generalized pattern that can be used to find similar bugs in different software stacks.
+
+Output Format:
+Title: [CVE-ID or Name] Description: [Concise summary of the flaw and its impact]
+
+Injection Point:
+
+Location: [e.g., Path, Header, Post Body]
+
+Name: [e.g., the specific parameter name or URI segment]
+
+Payload: [The actual payload string]
+
+Matching Criteria:
+
+Method: [e.g., Regex, DSL, Status Code]
+
+Condition: [How the match is performed (e.g., AND/OR logic)]
+
+How to Detect? (Step-by-Step):
+
+Recon: [What to look for in the UI/headers to identify the tech stack]
+
+Verification: [The specific request to send]
+
+Observation: [What the specific "vulnerable" response looks like]
+
+Generalization Pattern:
+
+[Describe the broader class of behavior to look for in other APIs, e.g., "Any endpoint that accepts a URI as a path segment without a whitelist."]
+
+Input Data: <Vulnerability> Title: How to Choose a DAST Solution in 2026 | 8-Step Evaluation Checklist
+Link: https://www.invicti.com/blog/web-security/how-to-choose-dast-solution-evaluation-checklist
+
+Content:
+Choosing a DAST solution is no longer just about comparing scanners. Modern AppSec teams need a product that can test real applications and APIs, produce findings developers trust, and fit into a broader security program. DAST is a vital capability because it tests running applications from the outside in and shows what an attacker can actually reach – but it works best as part of a broader AppSec platform that brings together discovery, testing, prioritization, and remediation.
+This article provides guidance and a practical checklist for evaluating
+dynamic application security testing (DAST)
+tools in 2026. When reviewing vendors, ask them to demonstrate capabilities on applications and APIs that reflect your real environment, not only on simple and fine-tuned demo targets.
+What a modern DAST solution should do
+At a high level, a modern DAST solution should help you:
+Cover all the web applications and APIs you need
+Test modern, authenticated, JavaScript-heavy environments
+Give teams accurate, actionable results
+Fit into development and security workflows
+Contribute to a wider AppSec program instead of creating another silo
+Offering a DAST scanner that merely ticks a feature or compliance box is easy, but few vendors can do DAST well enough to support real AppSec operations.
+Why DAST still matters in a platform-based AppSec program
+Automated dynamic security testing with DAST is only one part of the full AppSec story, but one of the most important parts. Other testing methods can flag coding issues, vulnerable components, or risky patterns. DAST adds the runtime testing to answer a more practical question: can this actually be reached and exploited in a live application?
+That is why DAST remains the star component in a broader AppSec platform. It gives security teams higher-confidence signals, improves prioritization, and helps developers focus on issues worth fixing first.
+An 8-step checklist for evaluating DAST tools
+1. Coverage across your attack surface
+Start with visibility. A DAST solution is limited if it only tests the applications you already know about and manually configure. Look for coverage that includes at least:
+Web asset discovery
+Support for large application inventories
+Visibility into APIs as well as web apps
+Centralized visibility across teams and assets
+Ask:
+How are public-facing assets identified?
+How much setup is manual?
+Can discovery feed directly into ongoing testing?
+2. Crawl depth and scan accuracy
+A scanner is only useful if it can reach the parts of the application that matter and return findings teams can trust. Modern applications rely heavily on JavaScript frameworks, dynamic content, multi-step flows, and authenticated access, which can all be challenging for crawlers and automated checks. Weak crawling leads to gaps in coverage, while weak validation leads to noise.
+Look for DAST tools with:
+Browser-based crawling
+Support for modern JavaScript-heavy apps and SPAs
+Reliable authenticated scanning
+High-confidence findings suitable for automation
+Ask:
+How does the crawler handle modern front ends?
+How are login flows and protected areas tested?
+Can the vendor demonstrate coverage on apps like yours?
+3. API security testing and API coverage
+API support is now a baseline requirement for any DAST tool if it’s to do more than tick a feature box. The real question is how effectively the tool finds and tests APIs in practice.
+API security
+for a practical DAST solution should cover:
+Common API definition formats
+Authenticated API testing
+API discovery or broader API visibility
+Testing APIs as part of the live attack surface
+Ask:
+Is API support limited to spec import?
+How are authenticated APIs handled?
+Can the tool uncover API exposure you were not already tracking?
+4. Evidence that speeds up remediation
+A usable DAST should do more than generate vulnerability reports – it needs to highlight actionable issues and help teams fix them quickly and permanently. That means giving developers clear evidence, useful context, and remediation guidance. The more confidence teams have in findings, the less time they spend validating issues manually or going back and forth with security over whether something is real.
+Look for:
+Proof
+or validation that helps confirm and prioritize exploitable findings
+Clear technical detail for developers
+Remediation guidance tied to each issue
+Less need for manual verification before ticketing
+Ask:
+Does this show me what is actually exploitable?
+How can I tell if the findings are real?
+How much detail is provided for remediation?
+How often do customers still need to manually verify results?
+5. Performance and usability in real workflows
+DAST performance is not just about scan speed but also whether the product can support the way your teams actually work. The right solution for your company should handle different use cases without becoming a bottleneck, including scheduled scans, targeted retests, and testing in pre-production or production environments. Look for:
+Flexible scan configurations
+Targeted or incremental testing
+Usability at different SDLC stages
+Scalability across multiple teams and assets
+Ask:
+Can this be integrated into our existing
+DevSecOps workflows
+?
+How does the product support retesting after fixes?
+Can scans be tuned for different stages of the SDLC?
+What does performance look like at scale?
+6. Integrations across development and AppSec workflows
+Even a strong scanner will create friction fast if it has weak integrations. Start with the workflow basics:
+Issue tracker integrations
+CI/CD integrations
+APIs for automation and custom workflows
+Then look at platform fit. In a modern AppSec environment, DAST should not sit alone. It should contribute to centralized visibility and help connect runtime findings with the rest of your security data.
+Ask:
+Which integrations are native?
+How much custom work is usually required?
+Can DAST findings be correlated with other AppSec signals?
+How does this fit in with the tools we already have?
+7. Reporting, compliance, and governance
+DAST reporting should do far more than generate audit outputs once a year. Ideally, it should help a variety of stakeholders understand the security status at the level relevant to them and act on it. A mature DAST solution should support:
+Compliance reporting where needed
+Technical reporting for developers and security teams
+Visibility into coverage, trends, and remediation progress
+Broader governance across the AppSec program
+Ask:
+What compliance reports are available out of the box?
+Can we define custom reports?
+Can the product report on progress and coverage, not just vulnerability counts?
+How does DAST reporting support wider AppSec visibility?
+8. Vendor maturity and platform fit
+If you want reliable and repeatable results, there are no shortcuts to building, refining, and maintaining an effective DAST tool. In this case, product maturity really matters. Evaluate the vendor on:
+Depth and maturity of the DAST capability
+Product investment and update history
+Relevant customer experience
+Support quality
+Long-term platform direction
+This is also where the broader AppSec story matters. You’re not just choosing a scanner for today but a key capability that should still make sense as your security program becomes more unified.
+Ask:
+How long has the product been evolving?
+What does the roadmap say about DAST both individually and in the larger platform?
+Can the vendor support both immediate needs and longer-term AppSec goals?
+Common mistakes when choosing a DAST solution
+Choosing on feature count instead of operational value
+Treating API testing as optional
+Looking only at the upfront cost and ignoring the cost to operationalize
+Underestimating the importance of authenticated scanning
+Focusing on compliance output over real risk reduction
+Evaluating DAST as a standalone tool instead of part of the AppSec program
+How DAST fits into a modern AppSec platform
+A modern AppSec platform should help teams do at least three things well:
+Understand their application environment and exposure
+Prioritize the issues that matter most
+Move from findings to fixes with less friction
+DAST plays a central role here because it brings the runtime view and shows what is actually reachable in live applications and APIs. In a broader platform, that makes it valuable not only for testing, but also for validation and prioritization. A good DAST should help confirm real exposure, reduce noise from disconnected findings, and strengthen centralized AppSec visibility.
+Conclusion: Choose a DAST solution that supports your AppSec program
+Choosing a DAST solution today means choosing the runtime security capability that will help your AppSec program focus on real exposure. The right product for your organization should:
+Cover your applications and APIs
+Test modern environments accurately
+Reduce noise with trustworthy findings
+Help developers remediate faster
+Fit into a broader AppSec platform
+Practicality is the standard that matters in 2026. A DAST tool that only checks a box will add work. A mature DAST capability will help teams reduce real application risk.
+For teams that are actively evaluating vendors, a
+buyer’s guide
+or product demo should help answer a practical question: not just what the tool can scan, but how well it supports the broader AppSec program around it. To see if the Invicti Platform with its
+proof-based DAST
+would be a good fit for your team,
+request a demo
+.
+
+Accurate validation and coverage. The product needs to reach all the exposed parts of your applications and APIs, then return findings teams can act on with confidence.
+Yes, but capabilities and practical effectiveness vary widely between tools. Look for an API-native DAST with authenticated API testing, support for common definition formats, and the ability to both discover and test APIs as part of the live attack surface.
+Inaccurate results create extra work for everyone without improving your security posture. Security teams waste time validating findings, developers lose trust in tickets, and automation becomes harder to scale.
+No. DAST is a core part of application security testing, but it works best inside a broader AppSec platform that combines multiple sources of insight and supports better prioritization.
+Compare them against your real environment. Focus on crawl depth, API support, authenticated testing, evidence quality, integrations, and platform fit. </Vulnerability>

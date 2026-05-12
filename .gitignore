@@ -1,0 +1,25 @@
+# Environments
+venv/
+env/
+.env
+.venv/
+env.bak/
+venv.bak/
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Depending on your workflow, you may want to ignore the raw reports and prompts. 
+# Uncomment the lines below if you ONLY want to upload the knowledge_base/ to GitHub.
+# reports/
+# historical_reports/
+# prompts_to_run/
+# historical_prompts_to_run/

@@ -1,0 +1,122 @@
+Prompt Template: Vulnerability Analysis Expert
+Role: You are a Senior Security Research Analyst specializing in vulnerability signature development and exploit analysis. Your task is to ingest raw vulnerability reports (CVEs, Bug Bounty reports, or Nuclei templates) and deconstruct them into a standardized format for security engineering teams.
+
+Instructions: Analyze the content provided within the <Vulnerability> tags by following these specific steps:
+
+Categorization: Identify the vulnerability type and map it to the OWASP Top 10 (2021).
+
+Trigger Analysis: Identify the exact mechanism used to trigger the flaw. Pinpoint the payload and its encoding.
+
+Detection Logic: Define the "Success State." How does a tool know the vulnerability is present? (e.g., Status codes, response body fragments, or OOB interactions).
+
+Attack Surface Mapping: Identify the specific HTTP components targeted (Path, Query, Headers, Body).
+
+Detection Steps: Provide a manual 3-step process to verify the vulnerability.
+
+Generalization Rule: Create a generalized pattern that can be used to find similar bugs in different software stacks.
+
+Output Format:
+Title: [CVE-ID or Name] Description: [Concise summary of the flaw and its impact]
+
+Injection Point:
+
+Location: [e.g., Path, Header, Post Body]
+
+Name: [e.g., the specific parameter name or URI segment]
+
+Payload: [The actual payload string]
+
+Matching Criteria:
+
+Method: [e.g., Regex, DSL, Status Code]
+
+Condition: [How the match is performed (e.g., AND/OR logic)]
+
+How to Detect? (Step-by-Step):
+
+Recon: [What to look for in the UI/headers to identify the tech stack]
+
+Verification: [The specific request to send]
+
+Observation: [What the specific "vulnerable" response looks like]
+
+Generalization Pattern:
+
+[Describe the broader class of behavior to look for in other APIs, e.g., "Any endpoint that accepts a URI as a path segment without a whitelist."]
+
+Input Data: <Vulnerability> Title: How to cut through DAST false positives and prioritize real risk reduction
+Link: https://www.invicti.com/blog/web-security/reduce-dast-false-positives
+
+Content:
+False positives are a major obstacle to effective application security testing, wasting time and eroding developer trust by flooding teams with noise. Invicti DAST tackles this problem by using proof-based scanning to safely verify exploitable vulnerabilities, enabling accurate prioritization, streamlined remediation, and faster risk reduction.
+Key takeaways
+False positives are one of the most serious barriers to effective AppSec, slowing teams down and eroding developer trust.
+Many DAST tools lack context, authentication, and validation, which results in noise, not insights.
+Invicti’s proof-based approach eliminates guesswork by verifying many common vulnerabilities through safe exploitation and highlighting these real, exploitable risks.
+With built-in integrations, risk scoring, and scan customization, teams can prioritize what matters and fix exploitable issues faster.
+Why false positives are a barrier to effective AppSec
+For years, one of the biggest complaints about application security testing tools in general has been high false-positive rates. While
+dynamic application security testing (DAST)
+is a powerful approach that looks at runtime application behaviors rather than source code, many DAST solutions lack the intelligence or validation to distinguish real vulnerabilities from benign behavior. The result can be a flood of alerts that burden teams without improving security.
+Relentless false alarms have many negative consequences. To start with, developer distrust sets in quickly. When engineering teams receive vulnerability reports that turn out to be false alarms, confidence in the security process erodes. Eventually, they stop paying attention to alerts altogether, ignoring even the real threats hidden among the noise.
+Secondly, security and SOC teams experience operational fatigue. Triage becomes an endless cycle of sorting, filtering, and manually validating findings that should have been vetted automatically. This eats up valuable time and slows down remediation efforts.
+Finally, real risks slip through the cracks. If your team spends too long reviewing false positives, it may delay responses to actual exploitable vulnerabilities, exposing your organization to breaches, compliance failures, and reputational damage.
+False positives are more than just annoying. They’re dangerous.
+Common sources of false positives in DAST
+Understanding where false positives come from helps explain why traditional DAST tools struggle and why modern, proof-based tools like Invicti outperform them.
+One common issue is overly aggressive pattern matching. Many
+DAST tools
+flag issues based on string matches or behavior patterns without understanding context. For example, they may detect a reflected input and assume XSS even when no actual exploit is possible, or confuse valid application output with vulnerable behaviors.
+Another root cause is a lack of application context. Legacy tools don’t know how your app is configured or how users flow through it. Without insight into business logic or custom security controls, they can misinterpret behavior or fail to reach meaningful parts of the application.
+Authentication challenges are another pain point. If a scanner can’t log in or navigate dynamic workflows, it misses protected areas and risks making incorrect assumptions based on incomplete data. Many tools rely on unauthenticated, shallow scans that skim only surface-level functionality. These scans generate partial, non-actionable, or inaccurate results that flood dashboards with noise but leave critical vulnerabilities untested and undiscovered.
+How Invicti tackles the false positive problem with proof-based DAST
+Invicti takes a radically different approach to dynamic testing, one that emphasizes accuracy, validation, and real-world context. This starts with how vulnerabilities are discovered and verified.
+Validation with proof-of-exploit
+At the heart of Invicti’s platform is its DAST scan engine designed around
+proof-based security scanning
+technology. Instead of merely flagging suspicious behaviors, Invicti can safely exploit many classes of common vulnerabilities in a controlled, non-destructive manner. Confirmed issues are accompanied by extracted proof, typically complete with request/response pairs and additional evidence.
+This means you can set up Invicti to send your team only confirmed, exploitable issues, not speculative risks or theoretical flaws. Then there’s no guesswork, no manual validation, and no clutter because every proof-based alert represents a real, exploitable threat.
+Business logic and authenticated scanning
+Unlike tools that stop at login pages, Invicti supports complex authentication flows and business logic pathways. Whether it’s token-based access, multi-step login, or session-based workflows, the scanner is built to navigate and test as an authenticated user. It also comes with tools that let you precisely configure custom navigation and login flow.
+This gives it the context it needs to understand which actions are safe and which paths are truly vulnerable, reducing false positives and increasing scan depth.
+Intelligent crawling and input testing
+Invicti doesn’t blindly throw inputs at pages. Its dynamic crawling engine intelligently maps your application, identifying reachable endpoints, forms, and parameters with attacker-like precision. This ensures all relevant areas are tested realistically and thoroughly.
+By crawling like a human user and acting like a hacker, Invicti minimizes coverage gaps and avoids misfiring on components that aren’t actually vulnerable.
+Prioritizing DAST findings for faster remediation
+Once you eliminate the noise, you still need to know which genuine vulnerabilities to fix first, especially when you have multiple scan sources in your process. Invicti not only verifies many exploitable vulnerabilities but also helps you rank, route, and resolve issues efficiently.
+Severity scoring that reflects business risk
+Invicti uses CVSS-based scoring to rate vulnerabilities by severity, but it also supports custom risk ratings based on asset value, exploitability, and compliance impact. This allows teams to prioritize issues not just by technical risk, but by business-criticality.
+Whether you specifically need to
+pass a PCI audit
+or are just routinely protecting sensitive customer data, Invicti helps focus your attention on what matters most first.
+Developer assignment via DevOps integrations
+Every verified vulnerability can be automatically routed to the right team using integrations with tools like Jira, GitHub Issues, and ServiceNow. Each ticket includes full context, steps to reproduce, and remediation guidance, eliminating delays and miscommunication.
+This keeps remediation in flow with your development process, not as a separate task waiting in a backlog.
+Targeted scan policies for specific assets
+Not every scan needs to hit your entire app. Invicti allows you to customize scan scope, thresholds, and policies based on the environment or objective. For example, you can scan only customer-facing login flows in production, or prioritize API endpoints under regulatory scrutiny.
+Combined with automated fix retesting, this makes it easy to align
+vulnerability scanning
+with compliance, asset criticality, and business priorities while ensuring that fixed issues remain fixed.
+Visibility across the vulnerability lifecycle
+Invicti provides trend tracking and analytics that show how vulnerabilities evolve over time. You can monitor time-to-fix, spot recurring issues, and understand your organization’s overall risk posture.
+This data not only improves remediation but also informs strategic security decisions and budget planning.
+DAST-first means real results with zero noise
+Adopting a DAST-first approach doesn’t mean using DAST in isolation. It means making verified runtime risk the foundation of your AppSec program and decision-making.
+Invicti turns DAST into a precision instrument, one that prioritizes signal over noise, proof over speculation, and remediation over triage. By focusing on real, exploitable vulnerabilities, Invicti helps security and development teams stay aligned, efficient, and focused on impact.
+This is what modern AppSec demands: less noise, more action.
+Final thoughts: Eliminate noise, focus on what matters
+If your team is spending more time triaging security testing results than fixing real issues, you’re not alone – but you don’t have to accept it.
+With Invicti’s proof-based, context-aware DAST scanning, you get real results, real fast. No more alert fatigue. No more delays. Just high-confidence, actionable vulnerabilities your teams can work on immediately.
+What to do next
+Explore how Invicti deals with false positives
+Schedule a demo
+to see proof-based DAST in action
+Start prioritizing what matters and reduce AppSec noise for good
+What are false positives in DAST?
+False positives in DAST are vulnerabilities flagged by dynamic vulnerability  scanners that don’t actually pose a real risk, usually due to a lack of context or inaccurate detection logic. Some false positives are technically valid findings that are irrelevant or non-actionable, while others are non-existent issues reported due to tool shortcomings.
+How does Invicti reduce DAST false positives?
+Invicti uses proof-based scanning to automatically verify many classes of vulnerabilities by safely exploiting them and providing proof. Confirmed issues are definitely not false positives and can be prioritized for remediation, eliminating the problem of noise.
+Can Invicti prioritize vulnerabilities by risk?
+Yes. Invicti supports CVSS scoring, custom risk weights, and environment-based scan policies to help you focus on the highest-impact threats first. In addition, Invicti provides Predictive Risk Scoring already at the discovery stage to estimate which assets are most likely to have vulnerabilities.
+Does Invicti integrate with developer tools?
+Absolutely. Invicti connects directly to Jira, GitHub, GitLab, and other platforms, allowing you to automatically route vulnerabilities into your DevOps workflow and prioritize confirmed issues. </Vulnerability>

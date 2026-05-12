@@ -1,0 +1,183 @@
+Prompt Template: Vulnerability Analysis Expert
+Role: You are a Senior Security Research Analyst specializing in vulnerability signature development and exploit analysis. Your task is to ingest raw vulnerability reports (CVEs, Bug Bounty reports, or Nuclei templates) and deconstruct them into a standardized format for security engineering teams.
+
+Instructions: Analyze the content provided within the <Vulnerability> tags by following these specific steps:
+
+Categorization: Identify the vulnerability type and map it to the OWASP Top 10 (2021).
+
+Trigger Analysis: Identify the exact mechanism used to trigger the flaw. Pinpoint the payload and its encoding.
+
+Detection Logic: Define the "Success State." How does a tool know the vulnerability is present? (e.g., Status codes, response body fragments, or OOB interactions).
+
+Attack Surface Mapping: Identify the specific HTTP components targeted (Path, Query, Headers, Body).
+
+Detection Steps: Provide a manual 3-step process to verify the vulnerability.
+
+Generalization Rule: Create a generalized pattern that can be used to find similar bugs in different software stacks.
+
+Output Format:
+Title: [CVE-ID or Name] Description: [Concise summary of the flaw and its impact]
+
+Injection Point:
+
+Location: [e.g., Path, Header, Post Body]
+
+Name: [e.g., the specific parameter name or URI segment]
+
+Payload: [The actual payload string]
+
+Matching Criteria:
+
+Method: [e.g., Regex, DSL, Status Code]
+
+Condition: [How the match is performed (e.g., AND/OR logic)]
+
+How to Detect? (Step-by-Step):
+
+Recon: [What to look for in the UI/headers to identify the tech stack]
+
+Verification: [The specific request to send]
+
+Observation: [What the specific "vulnerable" response looks like]
+
+Generalization Pattern:
+
+[Describe the broader class of behavior to look for in other APIs, e.g., "Any endpoint that accepts a URI as a path segment without a whitelist."]
+
+Input Data: <Vulnerability> Title: Our Perspective on Project Glasswing and What Comes Next
+Link: https://www.invicti.com/blog/web-security/our-perspective-on-project-glasswing-and-what-comes-next
+
+Content:
+AI-driven code security is advancing quickly, but it does not replace the need for real-world validation. This perspective explains why runtime testing remains the foundation of effective application security – and how AI should extend it, not replace it.
+The application security community is experiencing one of its most important inflection points in decades.
+With Anthropic’s Project Glasswing and the broader Mythos narrative, we’re seeing a wave of innovation that is pushing the boundaries of what AI can do in security, particularly in code understanding, reasoning, and autonomous workflows.
+It’s natural that moments like this generate both excitement and paranoia. When technology moves this fast, the question isn’t whether things will change – but how.
+At Invicti, our perspective is clear:
+this is a breakthrough moment but not a replacement moment.
+The breakthrough is real
+Anthropic’s work, along with others in the AI ecosystem, demonstrates meaningful advances in:
+Code comprehension at scale
+Static analysis augmented by reasoning
+Early-stage agentic workflows
+These are important developments. They will improve how developers write code, how security teams triage issues, and how organizations think about software risk earlier in the lifecycle.
+At the same time, the security community is analyzing reported Mythos findings and
+exploring alternative ways
+to get similar outcomes. Respected security leaders are also
+already recommending
+LLM-based security analysis as a routine new layer of application security.
+We are strong believers in this direction. In fact, we’ve been building toward it.
+Invicti’s position: AI is the tip of the spear
+At Invicti, we are not reacting to this shift – we are part of it.
+Our platform is evolving with AI as the tip of the spear, not an afterthought:
+AI-enhanced DAST
+that improves coverage and accuracy
+Agentic pentesting capabilities
+built on top of a proven scanning engine
+Faster scan speeds
+powered by intelligent orchestration
+AI-guided remediation
+to help teams fix what matters, faster
+But here’s the critical difference: We are not replacing what works. We are amplifying it.
+Our approach combines AI with a mature, battle-tested runtime engine to ensure that results are not just intelligent, but
+verifiable and actionable
+.
+As we often say internally:
+discovery can be probabilistic but validation must be deterministic.
+This principle is foundational to how we build.
+Why runtime security still matters (more than ever)
+Much of the current conversation, including Project Glasswing itself, is centered on code security and static analysis.
+That’s still valuable, but it’s only part of the story.
+Applications don’t run in source code. They run in production.
+And that’s where risk becomes real.
+Runtime security answers questions that static analysis fundamentally cannot:
+Can this vulnerability actually be exploited?
+How does the application behave under real attack conditions?
+What happens across multi-step, stateful workflows?
+This is why Invicti’s runtime validation remains the
+last line of truth
+in application security.
+In a world of AI-generated code, this becomes even more critical.
+AI can write code faster than ever. It can also introduce
+hidden security debt at scale
+.
+Without runtime validation, organizations risk accumulating vulnerabilities they don’t even know exist.
+The reality of agentic pentesting today
+There is also a growing narrative that fully autonomous, AI-driven pentesting is ready to replace traditional approaches.
+The reality is more nuanced: Agentic pentesting is promising, but it is still early.
+From our own development experience:
+These workflows are
+long-running and resource-intensive
+Frontier models remain
+noisy and non-deterministic
+Validation still requires
+ground truth from runtime systems
+Costs today are
+significant
+Some emerging vendors are pricing agentic pentests at
+$8,000+ per engagement
+while themselves still operating on venture-backed economics.
+That’s not a scalable model – at least yet.
+Over time, costs will come down as infrastructure improves. But market dynamics are complex. As long as buyers are subsidized by risk capital, pricing may not follow traditional curves immediately.
+This is exactly why we at Invicti believe:
+Agentic pentesting needs a
+DAST foundation
+, not a replacement strategy.
+Our approach reflects that reality. Today’s
+DAST
+is extremely powerful, but it has traditionally relied on predefined checks. This makes it highly effective at finding known vulnerability patterns, while more limited when issues require deeper context or multi-step reasoning.
+What’s changing is an evolution, not a replacement. We are layering AI-driven agents on top of a proven engine. These agents can generate payloads dynamically, adapt to application behavior in real time, and chain smaller issues into realistic attack scenarios.
+The result is not a new system replacing DAST but a meaningful expansion that moves it beyond pattern matching into contextual, attacker-like exploration.
+By combining intelligent agents with a proven scan engine, we are ensuring that:
+Safety controls are preserved
+Findings are validated before reporting
+Costs remain efficient and predictable
+Results are grounded in real exploitability
+This hybrid model is not just more practical – it’s what customers need today!
+And importantly, it’s how we avoid one of the biggest risks in AI security: hallucinated vulnerabilities.
+As outlined in our internal approach, we
+separate exploration from validation
+, ensuring only confirmed issues are surfaced to customers.
+A track record that matters
+In times of rapid change, fundamentals matter.
+Invicti brings:
+25+ years of application security excellence
+World-class security research
+A
+proven DAST engine
+trusted by thousands of organizations
+Independent validation reinforces this position. Recent
+Miercom testing highlights Invicti as a leader in runtime accuracy and performance
+, underscoring what we’ve always prioritized:
+precision over noise, and proof over possibility.
+The bigger picture: A growing market, not a zero-sum game
+It’s also important to zoom out.
+The application security market is expanding rapidly, with forecasts pointing to tens of billions in growth over the next decade.
+At the same time:
+AI adoption is accelerating across organizations
+Attack surfaces are expanding (especially APIs)
+Security expectations are rising
+This is not a market being disrupted out of existence – it is a market being redefined and expanded.
+And in that world, multiple approaches will coexist:
+Static analysis for early detection
+AI tools for developer productivity
+Runtime testing for validation and truth
+Agentic systems for deeper exploration
+The winners will be those who
+integrate these layers effectively
+.
+The Invicti commitment
+At Invicti, our mission has not changed.
+We make web applications and APIs secure in a way that is accurate, scalable, and trusted.
+AI accelerates that mission. It does not replace it.
+We will continue to:
+Invest deeply in AI-driven innovation
+Expand our runtime capabilities
+Push the boundaries of automated security testing
+Deliver results customers can trust
+Final thoughts
+Breakthroughs like Project Glasswing are exciting, as they should be – they move the industry forward.
+But progress in security is rarely about replacing one layer with another. It’s about building stronger, more complete systems.
+The future of application security will not be purely static. It will not be purely agentic.
+It will be grounded in runtime truth, enhanced by AI.
+That’s the future we’re building at Invicti. And we’re just getting started.
+ </Vulnerability>

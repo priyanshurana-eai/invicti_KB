@@ -1,0 +1,83 @@
+Prompt Template: Vulnerability Analysis Expert
+Role: You are a Senior Security Research Analyst specializing in vulnerability signature development and exploit analysis. Your task is to ingest raw vulnerability reports (CVEs, Bug Bounty reports, or Nuclei templates) and deconstruct them into a standardized format for security engineering teams.
+
+Instructions: Analyze the content provided within the <Vulnerability> tags by following these specific steps:
+
+Categorization: Identify the vulnerability type and map it to the OWASP Top 10 (2021).
+
+Trigger Analysis: Identify the exact mechanism used to trigger the flaw. Pinpoint the payload and its encoding.
+
+Detection Logic: Define the "Success State." How does a tool know the vulnerability is present? (e.g., Status codes, response body fragments, or OOB interactions).
+
+Attack Surface Mapping: Identify the specific HTTP components targeted (Path, Query, Headers, Body).
+
+Detection Steps: Provide a manual 3-step process to verify the vulnerability.
+
+Generalization Rule: Create a generalized pattern that can be used to find similar bugs in different software stacks.
+
+Output Format:
+Title: [CVE-ID or Name] Description: [Concise summary of the flaw and its impact]
+
+Injection Point:
+
+Location: [e.g., Path, Header, Post Body]
+
+Name: [e.g., the specific parameter name or URI segment]
+
+Payload: [The actual payload string]
+
+Matching Criteria:
+
+Method: [e.g., Regex, DSL, Status Code]
+
+Condition: [How the match is performed (e.g., AND/OR logic)]
+
+How to Detect? (Step-by-Step):
+
+Recon: [What to look for in the UI/headers to identify the tech stack]
+
+Verification: [The specific request to send]
+
+Observation: [What the specific "vulnerable" response looks like]
+
+Generalization Pattern:
+
+[Describe the broader class of behavior to look for in other APIs, e.g., "Any endpoint that accepts a URI as a path segment without a whitelist."]
+
+Input Data: <Vulnerability> Title: AppSec in the age of AI-powered attacks: Are your apps ready?
+Link: https://www.invicti.com/blog/web-security/appsec-in-the-age-of-ai-powered-attacks-cisos-corner
+
+Content:
+When I talk to peers across the security community, one theme keeps coming up: artificial intelligence has changed the threat landscape in ways that are both profound and unsettling. Attackers have always been creative, but now they’re creative at scale. With the help of AI, they can move faster, automate more effectively, and discover weaknesses that would have taken a human weeks or months to uncover.
+CISO’S CORNER
+This isn’t some distant future – it’s happening today. We’re already seeing AI-powered phishing campaigns that are indistinguishable from legitimate communication, malware that rewrites itself to evade detection, and bots that can scan, map, and exploit vulnerabilities across massive swaths of the internet in minutes. For those of us responsible for securing applications, this is both a challenge and a wake-up call: if AI is reshaping the way attackers operate, we have to reshape the way we defend.
+The new attack surface in the AI era
+Applications have long been the soft underbelly of enterprise security. They’re complex, constantly changing, and often interconnected in ways that make complete visibility nearly impossible. Now, with AI in the mix, attackers don’t just probe for weaknesses – they also learn, and learn quickly. They use machine learning models to identify patterns, predict exploitable paths, and chain together subtle misconfigurations or minor vulnerabilities into real-world compromises.
+Imagine an attacker who doesn’t just brute force inputs but intelligently maps your application’s logic, learns from every failed attempt, and adjusts in real time at a massive scale. That’s not hypothetical anymore. That’s what AI-enabled attack tooling is beginning to deliver.
+If your AppSec program is still oriented around periodic scans, checklists, and raw vulnerability counts, you’re playing by yesterday’s rules in a game that’s already changed.
+Why traditional metrics fall short
+One of the biggest risks in the age of AI-powered attacks is complacency. Security teams often assume that because they’re scanning regularly, they’re secure. Except attackers aren’t planning operations around your scan frequency – they’re acting based on opportunity.
+AI allows adversaries to uncover exploitable conditions at a pace no manual red team or traditional vulnerability scanner can match. They aren’t stopping at simple isolated SQL injection or cross-site scripting vulnerabilities but are chaining together subtle flaws in authentication flows, API endpoints, or business logic to achieve their objectives.
+If we’re only measuring ourselves by the volume of issues detected or the number of scans run, we’re missing the bigger question: are our applications resilient to the way modern attackers actually behave?
+Where DAST provides a reality check
+This is where dynamic testing becomes more important than ever. Unlike static analysis or dependency scanning, which tell you what
+might
+be wrong,
+dynamic application security testing (DAST)
+tells you what
+is
+wrong with your security in a running environment. It doesn’t just flag a potential vulnerability but interacts with your application the way an attacker would, sending requests, analyzing responses, and probing for weaknesses.
+In the context of AI-powered attacks, that’s a critical differentiator. Done right, DAST is a way to simulate the adversary. It gives you a controlled environment to see how your application behaves under pressure. And as attackers develop their use of AI to chain and accelerate their testing, having a tool that can approximate that behavior helps security teams anticipate what they’ll face.
+Here’s another way to think about it: attackers no longer come at your apps with a fixed checklist of exploits. They come with an adaptive, AI-amplified playbook. DAST gives us a way to run that playbook ourselves, on our own terms, before the adversary does.
+When delivered by a trustworthy tool and paired with intelligent prioritization, DAST findings can go from being just another set of vulnerabilities to a practical map of how your application could realistically be compromised. That’s the kind of insight developers respect because it’s not hypothetical but evidence-based, reproducible, and actionable.
+Preparing for what’s next
+If one thing is certain, it’s that AI isn’t going away, and its use in cyber offense is only going to get more sophisticated. The question isn’t whether attackers will use it (because they already are) – it’s whether your defenses can keep pace. That doesn’t mean chasing every shiny AI-enabled security tool, but it does mean rethinking how you approach testing, validation, and risk measurement.
+If your AppSec strategy relies purely on volume, with more scans, more alerts, and more dashboards, you’re already behind. Instead of more backlog items, you need depth. And you need validation. And you need the ability to say not only “Here are the vulnerabilities we found,” but also “Here’s how an attacker, possibly an AI-driven one, would exploit these gaps, and here’s how we’ve closed them.”
+That’s the shift modern AppSec programs need to make. Instead of trying in vain to run faster than the attackers, you need to understand their latest playbook and ensure your applications are resilient to it.
+Final thoughts
+AI has given attackers new tools, but it’s also given defenders new urgency. The speed and precision of AI-driven attacks force us to confront uncomfortable truths about the gaps in traditional AppSec. The security programs that will thrive in this new era are the ones that focus less on activity and more on outcomes – in other words, less on vulnerability volumes and more on validated risk reduction.
+Automated dynamic testing isn’t a silver bullet, but it
+is
+one of the few methods that aligns naturally with this new reality. It helps us think like the adversary, simulate their behavior, and validate whether our defenses hold up. In the age of AI-powered attacks, that shift in perspective could mean the difference between resilience and compromise.
+So I’ll leave you with the real question every security leader should be asking right now: are your apps ready to face AI-powered attacks?
+ </Vulnerability>

@@ -1,0 +1,89 @@
+Prompt Template: Vulnerability Analysis Expert
+Role: You are a Senior Security Research Analyst specializing in vulnerability signature development and exploit analysis. Your task is to ingest raw vulnerability reports (CVEs, Bug Bounty reports, or Nuclei templates) and deconstruct them into a standardized format for security engineering teams.
+
+Instructions: Analyze the content provided within the <Vulnerability> tags by following these specific steps:
+
+Categorization: Identify the vulnerability type and map it to the OWASP Top 10 (2021).
+
+Trigger Analysis: Identify the exact mechanism used to trigger the flaw. Pinpoint the payload and its encoding.
+
+Detection Logic: Define the "Success State." How does a tool know the vulnerability is present? (e.g., Status codes, response body fragments, or OOB interactions).
+
+Attack Surface Mapping: Identify the specific HTTP components targeted (Path, Query, Headers, Body).
+
+Detection Steps: Provide a manual 3-step process to verify the vulnerability.
+
+Generalization Rule: Create a generalized pattern that can be used to find similar bugs in different software stacks.
+
+Output Format:
+Title: [CVE-ID or Name] Description: [Concise summary of the flaw and its impact]
+
+Injection Point:
+
+Location: [e.g., Path, Header, Post Body]
+
+Name: [e.g., the specific parameter name or URI segment]
+
+Payload: [The actual payload string]
+
+Matching Criteria:
+
+Method: [e.g., Regex, DSL, Status Code]
+
+Condition: [How the match is performed (e.g., AND/OR logic)]
+
+How to Detect? (Step-by-Step):
+
+Recon: [What to look for in the UI/headers to identify the tech stack]
+
+Verification: [The specific request to send]
+
+Observation: [What the specific "vulnerable" response looks like]
+
+Generalization Pattern:
+
+[Describe the broader class of behavior to look for in other APIs, e.g., "Any endpoint that accepts a URI as a path segment without a whitelist."]
+
+Input Data: <Vulnerability> Title: Why Incident Response Plans Crack Under Pressure | CISO’s Corner
+Link: https://www.invicti.com/blog/web-security/why-incident-response-plans-crack-under-pressure-cisos-corner
+
+Content:
+Every organization has an incident response plan. It usually lives in a shared drive, neatly formatted, reviewed once a year, and pulled out during audits. On paper, it looks solid: roles are defined, escalation paths are documented, and checklists appear comprehensive.
+And then a real incident happens.
+CISO’S CORNER
+Suddenly, the plan feels more theoretical than practical. People hesitate, data is incomplete, and assumptions fall apart. What seemed airtight in a tabletop exercise starts to fray under time pressure, uncertainty, and imperfect information. That’s when many organizations realize that merely having a plan isn’t always enough for incident response. What you really need is a plan that still works when conditions are far from ideal.
+Why most IR plans break when you need them most
+The problem with many IR plans is rarely a lack of effort or intent – what they lack is context. These plans are often designed for orderly execution in an environment that, in reality, is anything but orderly. They assume accurate asset inventories, clear visibility into exposed applications, and a good understanding of how an attacker gained access.
+Real incidents rarely present that cleanly or completely. They start with fragments: an anomalous alert, a suspicious log entry, or a report from a third party. The first hours are defined by ambiguity rather than certainty. In that fog, teams lose valuable time answering basic questions to find out what is affected, what actually matters, and what is realistically exploitable.
+Under pressure, the absence of clarity becomes the single biggest obstacle to effective response.
+Asset visibility is the first stress test
+One of the earliest failure points during an incident is asset awareness. Security teams scramble to determine which applications are internet-facing, which APIs are exposed, and which services might be involved. When that information is not immediately available, response efforts slow dramatically.
+This is where
+application security posture management (ASPM)
+becomes an important enabler for incident response. By maintaining continuously updated visibility into application inventories, exposure points, and security posture across environments, ASPM provides critical context when time is limited.
+Instead of guessing which applications might be impacted, teams can quickly identify relevant assets, understand ownership, and prioritize response based on exposure and business criticality. In high-pressure situations, knowing where to look first often makes the difference between containment and escalation.
+Understanding exploitability beats guessing severity
+Vulnerability triage is another area where IR processes tend to break down. During an incident, vulnerability data pours in from every direction: scanner outputs, advisories, CVEs, and threat intelligence feeds. The instinct is often to react broadly by patching everything, shutting systems down, and escalating across the board.
+Urgency without precision, however, creates its own risks.
+What response teams need in those moments is not more data but validated insight. They need to understand which weaknesses are actually exploitable in their environment, at that moment. This is where
+dynamic application security testing (DAST)
+plays a critical role.
+Automated DAST scans provide direct evidence of how an application behaves under attack conditions. They show you which inputs can be manipulated, which responses can be abused, and which vulnerabilities are reachable in a running system. During an incident, this insight helps teams separate theoretical risk from immediate danger.
+Instead of debating severity scores or interpreting CVSS vectors under stress, teams can focus on what an attacker can realistically exploit. That clarity accelerates decision-making at precisely the moment when hesitation is most costly.
+Pressure exposes process debt
+Incidents have a way of surfacing everything an organization has deferred. Unclear ownership, incomplete documentation, and fragile integrations may be manageable inconveniences in steady state, but under pressure they become real liabilities.
+ASPM helps reduce this kind of process debt by maintaining alignment between applications, teams, and security context. When ownership is already mapped and exposure is already understood, escalation becomes smoother. Fewer calls are spent figuring out responsibility, and fewer hours are lost debating scope.
+DAST also plays a role here by validating whether remediation actions are actually effective. When fixes are deployed mid-incident, dynamic testing can confirm whether a vulnerability has truly been mitigated or remains exploitable. That feedback loop is critical when every change carries risk and rollback options are limited.
+Building IR for reality, not checklists
+An incident response plan that holds up under pressure is designed with the expectation of confusion, fatigue, and incomplete information. It prioritizes speed of understanding as much as speed of execution.
+That means investing ahead of time in capabilities that can quickly answer hard questions: Which assets are exposed? Which applications matter most right now? What weaknesses are actively exploitable? How do we verify that a fix actually worked?
+ASPM and DAST do not replace experience or leadership in incident response, but they do significantly improve situational awareness. They reduce cognitive load when teams are already stretched thin and enable leaders to make informed decisions rather than purely reactive ones.
+The human factor under fire
+It’s also worth acknowledging the human side of incident response. Under pressure, teams are stressed, sleep-deprived, and emotionally taxed. Tools that reduce guesswork and eliminate unnecessary debate are more than operationally valuable – they are humane.
+Every question answered automatically is one less argument in a war room. Every validated finding is one fewer late-night escalation. In high-pressure situations, effective tooling contributes directly to team resilience.
+A final thought
+When incident response plans fail, it’s not because people don’t care. They fail because reality is always messier than documentation. Organizations that respond well under pressure are not the ones with the longest playbooks, but the ones with the clearest understanding of their environment when it matters most.
+Tools that give you visibility into your actual posture lay the groundwork for more effective incident response. ASPM helps you keep track of what you’re defending. DAST helps you understand how it can be attacked. Together, they strengthen not only prevention but also response, making it faster, calmer, and more effective.
+When the pressure is on, clarity is the most valuable control you have.
+‍
+ </Vulnerability>

@@ -1,0 +1,89 @@
+Title: The Shadow API Crisis: Why API Visibility Breaks Down at Scale
+Link: https://www.invicti.com/blog/web-security/the-shadow-api-crisis-why-api-visibility-breaks-down-at-scale
+
+Enterprises are building APIs faster than they can track them. What looks like steady growth at the application layer often hides an uncontrolled expansion of endpoints, services, and integrations underneath. Over time, this creates a visibility gap – one that most organizations underestimate until they attempt to measure it directly.
+Key takeaways
+Shadow APIs are undocumented or unmanaged endpoints that exist outside organizational visibility.
+API sprawl is driven by microservices, decentralized teams, and rapid deployment cycles.
+Most enterprises significantly underestimate their true API footprint.
+The gap between exposed APIs and those that are known and secured creates risk.
+Continuous discovery and inventory management are key to maintaining the visibility required for securing, governing, and optimizing APIs.
+What are shadow APIs?
+Shadow APIs are undocumented, unmanaged, or unknown APIs that exist within an organization’s environment but are not tracked or governed.
+In a well-managed environment, APIs are documented, versioned, and tied to clear ownership. In reality, many APIs fall outside this structure. Some are internal services never intended for broad use. Others are external-facing endpoints created quickly to support a feature or integration. Over time, these accumulate into a parallel API estate that operates outside formal oversight.
+It’s important to distinguish shadow APIs from the related concept of
+zombie APIs
+. Shadow APIs are unknown or unmanaged, while zombie APIs are previously known but deprecated endpoints that remain accessible. Both expand the attack surface, but shadow APIs are particularly risky because organizations are unaware they exist.
+Most shadow APIs are not created deliberately. They emerge through normal development workflows – quick fixes, temporary integrations, experimental features, or legacy services that were never formally retired.
+Why is there a shadow API crisis in large enterprises?
+Because APIs are created faster than they can be tracked, leading to widespread API sprawl and loss of visibility.
+In many ways, API sprawl is a natural outcome of how modern software is built. Microservices architectures encourage teams to expose functionality through APIs. CI/CD pipelines make it easy to deploy changes continuously. Decentralized teams operate independently across regions and business units. The result is development velocity that outpaces coordination. Each team builds what it needs, but the organization as a whole may not have a complete and accurate inventory.
+This systemic issue shows up clearly in industry data. According to
+one survey
+, 78% of enterprise decision-makers admit they don’t know how many APIs they have, and 74% say a significant portion of their APIs are unmanaged. That gap between creation and control is the foundation of the shadow API crisis.
+How bad is the API visibility problem in practice?
+Most enterprises significantly underestimate their API footprint, often discovering far more endpoints than expected when they conduct proper discovery.
+The problem originates from both scale and fragmentation. APIs exist across multiple environments, ownership models, and infrastructure layers:
+Development, staging, and production environments each host different versions of APIs
+Legacy systems continue to expose endpoints long after they are considered retired
+Third-party and partner integrations extend the API footprint beyond internal visibility
+Internal-only APIs can become externally accessible through misconfiguration
+This creates a persistent gap between “what we think we have” and “what actually exists” – which is where risk accumulates.
+Research consistently confirms this mismatch.
+One report
+found that organizations typically have 10–20% more active APIs than they are aware of, with dozens of shadow APIs per enterprise environment. At the same time, as few as
+15% of organizations
+report strong confidence in the accuracy of their API inventories.
+In practice, that means most enterprises are operating with incomplete or outdated visibility into a critical part of their attack surface.
+Why do enterprises lose track of their APIs?
+When API sprawl overcomes visibility, it’s usually because modern development practices prioritize speed and autonomy over centralized visibility and governance.
+Decentralized development teams
+Large organizations rarely have a single team responsible for all product APIs. Instead, multiple teams build and deploy APIs independently as needed. Each team maintains its own documentation, naming conventions, and deployment processes. This autonomy enables agility and speed but at the cost of fragmented visibility, since no single team owns the complete picture.
+Microservices and distributed architectures
+Modern applications are built as collections of loosely coupled services. Each service exposes APIs, often multiple endpoints per service. What used to be a single application interface becomes hundreds of interconnected APIs. In effect, modern applications increasingly resemble constellations of separate services communicating through APIs, which dramatically expands the overall attack surface.
+Lack of API inventory management and API discovery
+Few organizations maintain a reliable, continuously updated inventory of APIs. Spreadsheets, internal wikis, and static registries quickly fall out of date. APIs are also hard to find and identify without dedicated API discovery tools, which requires dedicated tooling and investment that many organizations have not yet fully adopted. Without a single source of truth, security teams are forced to rely on partial knowledge of the API landscape, which also degrades over time.
+Outdated or incomplete documentation
+Documentation is often created when an API is first built, but even when it is, keeping it maintained is a separate challenge. As APIs evolve, documentation tends to diverge from reality, especially since adding an endpoint can be quicker than documenting it.
+By some accounts
+, only about 10% of organizations fully document their APIs, which suggests that incomplete or outdated documentation is the norm rather than the exception.
+Environment sprawl
+APIs typically don’t exist in just a single environment. More often, different versions run across development, staging, QA, and production systems. An API removed from production may still be active in a staging environment – and if that environment is externally accessible, the API remains exposed even though it is effectively forgotten.
+Third-party and partner integrations
+Organizations increasingly rely on external APIs for payments, identity, analytics, and more. Mergers and acquisitions can introduce entire API estates overnight. Such external dependencies expand the API footprint beyond what internal teams directly control or track.
+How do microservices and CI/CD pipelines accelerate the API sprawl problem?
+Microservices multiply the number of APIs per application, while CI/CD pipelines can deploy changes faster than documentation or security processes can keep up.
+Each microservice typically exposes multiple endpoints. As applications scale, the number of APIs grows exponentially rather than linearly. At the same time, CI/CD pipelines enable frequent deployments – sometimes dozens per day. This creates a moving target of APIs constantly being added, modified, or deprecated, which leaves documentation and inventory processes struggling to keep pace.
+Feature flags and A/B testing add another layer of complexity. Temporary APIs created for experiments often remain accessible beyond their intended lifespan, quietly becoming part of the long-term attack surface.
+The speed of API proliferation with modern development is measurable. According to
+industry research
+, overall API endpoint counts nearly doubled in some environments in the space of 2024 alone.
+Why do APIs become “shadow” over time?
+Because the lifecycle of an API rarely ends cleanly. A team builds an API for a project, the project ends, and the team moves on – but all too often, the API remains deployed. Some of those deprecated, forgotten, or unmaintained APIs remain accessible and exploitable.
+Several factors contribute to APIs passing from production to shadow status over time:
+Team turnover removes institutional knowledge about existing APIs
+Ownership becomes unclear or disappears entirely
+Mergers and acquisitions introduce unknown APIs into the environment
+Legacy systems continue running without active maintenance
+The effect is cumulative. Each quarter introduces new APIs, but not all of the older versions are fully retired. The backlog of untracked APIs grows steadily, making visibility harder to regain.
+Why API sprawl is a visibility as well as security problem
+Organizations cannot secure, govern, or optimize what they cannot see. Visibility is the prerequisite for every other API-related initiative.
+Security is the most immediate concern, but the impact of shadow APIs extends well beyond AppSec:
+Compliance teams cannot audit APIs that are not inventoried
+Platform teams cannot identify redundant or overlapping APIs
+Engineering teams cannot rationalize or modernize their API landscape
+Infrastructure teams continue to support orphaned services that consume resources
+In this sense, API sprawl is not just a security issue but a foundational operational challenge. Without visibility, organizations are making decisions – security-related or otherwise – based on incomplete information.
+Final thoughts: You can’t secure shadow APIs until you discover them
+The shadow API crisis is fundamentally a visibility crisis. Until organizations can answer the basic question of what APIs they actually have, they cannot effectively secure or govern their API estate. While good inventory practices are a must for any engineering team, modern application environments are too dynamic for manual tracking or static inventories alone. What’s needed is continuous, runtime visibility that reflects how APIs actually behave in production.
+Invicti helps enterprises uncover their full API footprint through multi-layered runtime discovery and automated API security testing as part of its integrated application security platform.
+Read more about API discovery
+or
+request a demo
+to see how Invicti identifies the APIs you don’t know about.
+
+It’s an undocumented or unmanaged API that operates outside official oversight.
+Decentralized development, microservices architectures, rapid CI/CD pipelines, poor documentation practices, and lack of centralized API inventory management.
+Because modern development prioritizes speed and team autonomy over centralized tracking, and APIs are created, modified, and deprecated faster than documentation can keep up.
+Most enterprises significantly underestimate their API count. Organizations that conduct thorough discovery routinely find far more endpoints than expected, often across forgotten environments and legacy systems.
+No. While security is the most urgent concern, API sprawl also impacts compliance, cost management, platform rationalization, and overall engineering efficiency.

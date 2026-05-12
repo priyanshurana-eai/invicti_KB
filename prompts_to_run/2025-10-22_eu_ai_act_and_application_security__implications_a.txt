@@ -1,0 +1,133 @@
+Prompt Template: Vulnerability Analysis Expert
+Role: You are a Senior Security Research Analyst specializing in vulnerability signature development and exploit analysis. Your task is to ingest raw vulnerability reports (CVEs, Bug Bounty reports, or Nuclei templates) and deconstruct them into a standardized format for security engineering teams.
+
+Instructions: Analyze the content provided within the <Vulnerability> tags by following these specific steps:
+
+Categorization: Identify the vulnerability type and map it to the OWASP Top 10 (2021).
+
+Trigger Analysis: Identify the exact mechanism used to trigger the flaw. Pinpoint the payload and its encoding.
+
+Detection Logic: Define the "Success State." How does a tool know the vulnerability is present? (e.g., Status codes, response body fragments, or OOB interactions).
+
+Attack Surface Mapping: Identify the specific HTTP components targeted (Path, Query, Headers, Body).
+
+Detection Steps: Provide a manual 3-step process to verify the vulnerability.
+
+Generalization Rule: Create a generalized pattern that can be used to find similar bugs in different software stacks.
+
+Output Format:
+Title: [CVE-ID or Name] Description: [Concise summary of the flaw and its impact]
+
+Injection Point:
+
+Location: [e.g., Path, Header, Post Body]
+
+Name: [e.g., the specific parameter name or URI segment]
+
+Payload: [The actual payload string]
+
+Matching Criteria:
+
+Method: [e.g., Regex, DSL, Status Code]
+
+Condition: [How the match is performed (e.g., AND/OR logic)]
+
+How to Detect? (Step-by-Step):
+
+Recon: [What to look for in the UI/headers to identify the tech stack]
+
+Verification: [The specific request to send]
+
+Observation: [What the specific "vulnerable" response looks like]
+
+Generalization Pattern:
+
+[Describe the broader class of behavior to look for in other APIs, e.g., "Any endpoint that accepts a URI as a path segment without a whitelist."]
+
+Input Data: <Vulnerability> Title: EU AI Act and Application Security: Implications and Requirements
+Link: https://www.invicti.com/blog/web-security/eu-ai-act-and-application-security-implications-requirements
+
+Content:
+New AI regulations require enterprises to demonstrate not only sound policies but verifiable security across the applications that use or integrate AI. This guide outlines how the EU AI Act intersects with application security and what teams need to do to build compliance into their development and governance workflows.
+Key takeaways
+The EU AI Act is a landmark regulation that shapes how enterprises deploy AI.
+The Act applies to all organizations (regardless of location) that build or operate AI systems used in the EU.
+AppSec teams play a central role in implementing the Act’s security and governance requirements.
+Unified AppSec and ASPM platforms give enterprises the visibility, monitoring, and reporting they need to maintain compliance as AI adoption accelerates.
+Introduction: AI regulation arrives
+The EU AI Act is the world’s first comprehensive AI regulation, and its impact reaches far beyond model providers. Enterprises that develop, integrate, or deploy AI systems used in the EU fall within the scope of the Act, even if headquartered outside the EU. For CISOs and AppSec leaders, this makes alignment between application security and compliance essential to reduce operational and regulatory risk.
+The Act introduces specific expectations for transparency, accountability, and evidence of security controls. AppSec teams now play a central role in helping enterprises demonstrate that AI systems are governed, monitored, and secured throughout their lifecycle.
+What is the EU AI Act?
+The EU AI Act governs the safe, transparent, and accountable use of artificial intelligence across the EU market. It follows a risk-based approach:
+Unacceptable-risk systems are prohibited.
+High-risk AI systems face strict requirements for security, governance, and documentation.
+Limited- and minimal-risk systems carry lighter transparency obligations.
+Adopted in 2024, the regulation comes into force in phases through 2026 and 2027. Because obligations apply to organizations that place AI systems on the EU market or whose systems are used within the EU, many global software vendors, SaaS providers, and enterprises will be affected, regardless of their location.
+How the EU AI Act impacts application security
+High-risk AI categories
+High-risk systems include areas such as biometric identification, critical infrastructure, education, employment, essential services, law enforcement, migration, and justice. Some enterprise use cases, including certain financial or operational applications, may fall into high-risk categories depending on their function and context. AppSec teams must identify where application components support, trigger, or interact with high-risk AI functionality.
+Data governance requirements
+To reduce systemic risk, high-risk systems must use training and evaluation datasets that follow strict governance principles. While this is often handled by AI engineering teams, AppSec is responsible for protecting the interfaces, APIs, and data flows that move data into or out of AI components.
+Transparency obligations
+The Act requires that high-risk AI systems provide sufficient transparency and traceability for users and auditors to understand how outputs were generated. Transparency obligations include disclosures when users interact with AI systems and content marking requirements in certain cases. This creates downstream requirements for logging, traceability, and application behavior that AppSec teams help validate.
+Cybersecurity requirements
+Systems must withstand attempts to manipulate input, output, or underlying logic. This includes securing:
+AI models and pipelines
+Application and service APIs
+Integrations with third-party AI providers
+Regular testing of application behavior is essential to demonstrate robustness and identify weaknesses early.
+Documentation and recordkeeping
+Enterprises must maintain compliance evidence throughout the AI lifecycle. Documentation requirements for high-risk systems include technical design details, logging mechanisms, risk assessments, and testing records. AppSec programs provide essential inputs, including vulnerability reports, remediation records, component inventories, and integration details.
+Best practices for aligning with the EU AI Act
+Conduct an AI compliance gap analysis across your application portfolio
+Validate datasets and data flows to reduce bias and exposure of personal data
+Use ASPM to centralize monitoring, documentation, and compliance evidence
+Establish cross-functional AI ethics and compliance boards
+Train engineering and security teams on EU AI Act responsibilities
+Key AI compliance challenges for enterprises
+AI Act requirements touch many areas of enterprise security and privacy that InfoSec teams are already struggling with.
+AI data privacy
+AI features often intersect with existing GDPR obligations. AppSec and compliance teams must align controls for data minimization, logging, and access governance.
+Black box security risks
+Many enterprise AI features rely on opaque models with non-deterministic behavior. This complicates threat modeling and requires closer collaboration between security and AI engineering teams.
+Shadow AI
+Unapproved use of AI tools and services increases compliance risk. Identifying hidden or experimental AI components is now part of asset discovery and governance.
+Fragmented security
+Tool sprawl makes centralized compliance monitoring difficult. Consolidation helps ensure consistent application security and governance standards across environments.
+Business benefits of proactive EU AI Act compliance
+Reduced regulatory and financial exposure
+Greater customer trust and market differentiation
+Faster responses to auditor and regulator requests
+Stronger alignment of compliance with security and development workflows
+The role of unified AppSec in EU AI Act compliance
+Consolidating application security within a centralized framework and software platform is an important step to reduce overall risk while improving efficiency and compliance.
+Centralized visibility
+A unified AppSec approach consolidates applications, APIs, and AI-related components, helping teams understand where AI capabilities are deployed and how security controls apply.
+Risk-based prioritization
+Mapping vulnerabilities to business and regulatory risk helps focus remediation on what matters most for compliance.
+Continuous compliance monitoring
+The Act expects ongoing oversight of system behavior. Continuous monitoring and testing help detect drift across cloud and hybrid environments.
+Audit-ready reporting
+Centralized data makes it easier to produce documentation aligned with EU AI Act requirements, including lifecycle records, testing evidence, and remediation history.
+Governance and policy enforcement
+Unified platforms help enforce access control, code-handling policies, and data-privacy requirements across application and AI components.
+Closing thoughts
+The EU AI Act doesn’t only reshape how AI is built and governed but also raises expectations for the security and reliability of the applications that rely on AI. For AppSec teams, this translates into more structured evidence, clearer ownership, and a stronger emphasis on how systems behave in practice rather than how they are designed on paper.
+Adapting to these requirements is easier when testing, visibility, and governance live in one place. With the Invicti platform, teams can unify application and API security testing, streamline documentation, and apply ASPM capabilities to maintain a consistent record of risk, remediation, and asset posture. For organizations working with AI features, capabilities such as
+LLM-specific detection and security testing
+help validate how AI components interact with the rest of the application environment and identify issues that may not appear in traditional workflows.
+If you want to see how these capabilities fit together in practice,
+request a demo of the Invicti platform
+to evaluate how unified testing and posture management can support your program as AI-driven requirements continue to mature.
+Actionable insights for security leaders
+Map your AI-enabled applications to the regulation’s risk categories
+Automate documentation and reporting to stay audit-ready
+Use automated application security testing with ASPM to monitor your risk and compliance posture across environments
+Establish governance boards for AI oversight and accountability
+View compliance as a strategic opportunity, not just an obligation
+
+It is the world’s first comprehensive AI regulation, enforcing safety, transparency, and governance requirements for any AI systems developed, deployed, or used on the EU market.
+It requires enterprises to secure AI models, APIs, and data flows while maintaining lifecycle documentation and evidence of controls.
+Healthcare, finance, law enforcement, and critical infrastructure use cases, as well as other systems whose function or context meets high-risk criteria.
+By centralizing visibility, enforcing governance, and supporting audit-ready documentation and policy adherence.
+Invicti provides a comprehensive application security testing and posture management platform that correlates vulnerabilities with compliance frameworks, supports governance enforcement, and helps maintain continuous compliance across applications and AI-related components. </Vulnerability>

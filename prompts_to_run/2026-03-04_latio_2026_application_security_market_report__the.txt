@@ -1,0 +1,153 @@
+Prompt Template: Vulnerability Analysis Expert
+Role: You are a Senior Security Research Analyst specializing in vulnerability signature development and exploit analysis. Your task is to ingest raw vulnerability reports (CVEs, Bug Bounty reports, or Nuclei templates) and deconstruct them into a standardized format for security engineering teams.
+
+Instructions: Analyze the content provided within the <Vulnerability> tags by following these specific steps:
+
+Categorization: Identify the vulnerability type and map it to the OWASP Top 10 (2021).
+
+Trigger Analysis: Identify the exact mechanism used to trigger the flaw. Pinpoint the payload and its encoding.
+
+Detection Logic: Define the "Success State." How does a tool know the vulnerability is present? (e.g., Status codes, response body fragments, or OOB interactions).
+
+Attack Surface Mapping: Identify the specific HTTP components targeted (Path, Query, Headers, Body).
+
+Detection Steps: Provide a manual 3-step process to verify the vulnerability.
+
+Generalization Rule: Create a generalized pattern that can be used to find similar bugs in different software stacks.
+
+Output Format:
+Title: [CVE-ID or Name] Description: [Concise summary of the flaw and its impact]
+
+Injection Point:
+
+Location: [e.g., Path, Header, Post Body]
+
+Name: [e.g., the specific parameter name or URI segment]
+
+Payload: [The actual payload string]
+
+Matching Criteria:
+
+Method: [e.g., Regex, DSL, Status Code]
+
+Condition: [How the match is performed (e.g., AND/OR logic)]
+
+How to Detect? (Step-by-Step):
+
+Recon: [What to look for in the UI/headers to identify the tech stack]
+
+Verification: [The specific request to send]
+
+Observation: [What the specific "vulnerable" response looks like]
+
+Generalization Pattern:
+
+[Describe the broader class of behavior to look for in other APIs, e.g., "Any endpoint that accepts a URI as a path segment without a whitelist."]
+
+Input Data: <Vulnerability> Title: Latio 2026 Application Security Market Report: The Move to Outcome-Driven Platforms
+Link: https://www.invicti.com/blog/web-security/latio-2026-application-security-market-report-the-move-to-outcome-driven-platforms
+
+Content:
+Latio’s 2026 Application Security Market Report clearly indicates that AppSec buying is shifting from point tools to platforms judged on outcomes like developer experience, low noise, and faster time-to-fix. The report also recognizes Invicti as a leader and innovator, and includes a spotlight on Invicti’s unified DAST-first platform, in particular calling out its API and LLM coverage.
+Anyone who runs an application security program has probably seen the pattern: multiple scanners feeding multiple dashboards, thousands of open findings, and a small AppSec team stuck in the middle trying to decide what to fix first without breaking CI and delaying releases.
+Latio’s 2026 Application Security Market Report suggests that more and more buyers are actively trying to escape that model while keeping their existing process running. They are not looking for yet another point tool but for effective platforms that help them ship safer software with less noise and less glue work. Latio puts it clearly:
+“Application security has largely consolidated into platform players. The capability differences have more to do with user, integration, and developer experiences than pure scanning functionalities.”
+‍
+—Latio 2026 Application Security Market Report, p. 3
+One illustration of that shift is Latio’s vendor spotlight on Invicti that also recognizes Invicti as a 2026 Application Security Testing Leader and 2026 DAST Innovator. Latio showcases how Invicti’s DAST-first approach has grown into a full-fledged AppSec platform with orchestration, API and LLM coverage, and AI-assisted testing – all while still keeping dynamic testing as the core validation engine to aid prioritization.
+This article looks at what Latio is actually saying about the move to platforms, why it matches what many AppSec teams are feeling on the ground, and how Invicti’s approach measures up to those expectations.
+Practical usefulness beats feature lists
+According to Latio, the AppSec market shift is not so much about new testing engines as it is about how tools behave in real environments where security engineers, developers, and platform teams already have their hands full. The report argues that buyers are now evaluating platforms on:
+Usability for both security and development teams
+The ability to reduce vulnerability backlogs
+Time to fix issues, not just the number of issues detected
+Practitioner survey data backs that up. Latio notes that feature priorities start with developer experience and low false positives, followed by workflow integration and testing depth. The raw numbers of tests or tool types run aren’t part of that equation. In many respects, this simply reflects the lived reality of security practitioners: adding one more noisy scanner that extends build times and dumps vague results into Jira is not an upgrade:
+“The survey results are clear: practitioners are looking for tools that create the least friction with their development teams. Poor developer experiences and high false positive rates are what create friction with other teams, and are the top priorities teams have when assessing tools.”
+‍
+—Latio 2026 Application Security Market Report, p. 6
+Invicti’s platform strategy aligns closely with those priorities to cut through the noise from multiple scanners, use proof-based scanning as the validation layer, and surface issues that are real and need action first. The Invicti approach is well suited to keeping noise down and making time-to-fix an honest metric instead of a theoretical one. When you know a vulnerability is exploitable and you can show how, it is far easier to justify the work to fix it and to keep the process moving.
+Outcomes in practice: moving beyond raw vulnerability counts
+Latio’s recommendation to focus on usability, backlog reduction, and time-to-fix is easy to agree with, but implementing it in practice is much harder. Many teams still wrestle with issues like:
+CI pipelines that are already running at the limits of their time budget
+Authentication that breaks scans whenever login flows change
+Inconsistent asset inventories, especially for internal APIs
+No clear way to measure how long it actually takes to fix a finding end to end
+This is where the difference between “platform” as a label and “platform” as a practical outcome becomes clear. A useful AppSec platform should help you:
+Prioritize and group issues so you are not triaging the same pattern in ten different services
+Route findings to the right owners based on repositories, services, or teams
+Integrate with CI/CD in a way that respects existing time budgets, for example by scoping or incremental testing
+Track remediation over time so that time-to-fix is a real metric you can report on
+Invicti’s approach pairs dynamic testing with integrated workflow elements, from ticketing integrations to role-based ownership and reporting, so findings can move from scan to fix without living forever in yet another dashboard. That is the kind of end-to-end outcome Latio is urging buyers to look for.
+The analyst take on the “DAST is dead” debate
+Anyone who’s been in AppSec for a while is familiar with the “DAST is dead” narrative that dynamic testing vendors wheel out when they need to clarify that
+their
+DAST tool is fundamentally different from legacy scanners with the same label. Latio’s report takes a more nuanced and practical view.
+The report specifically links the whole “DAST is dead” story to legacy tools that are page-centric, blind to APIs, and painful to maintain in modern CI/CD. In that narrow definition of DAST, many teams have indeed been burned by traditional, unauthenticated, page-only scanners that don’t add much value once you move to API-first, microservice-heavy architectures.
+Latio captures this in one of the report’s most direct observations:
+“While traditional DAST scanning has lost its value, meaningful API testing is an important part of a mature security program. We recommend that teams introduce a DAST that is API driven to support modern architectures, as older DAST scanners will provide little to no additional value in these environments.”
+‍
+—Latio 2026 Application Security Market Report, p. 39
+For practitioners and anyone familiar with Invicti’s approach, this is not news. The pain points of legacy DAST are usually about:
+Fragile or non-existent authentication handling
+No way to feed in API specifications
+Inability to exercise business logic flows or multi-step operations
+Results that are disconnected from how the application actually behaves in production
+Latio’s recommendation is not to abandon dynamic testing – far from it. The recommendation is to abandon superficial legacy tools and move toward API-driven DAST that understands how modern applications are built and deployed, and that works as part of a broader workflow rather than as an isolated black box.
+In practical terms, Latio’s call for API-driven DAST is really a call to stop treating dynamic testing as a page-only scanner that runs in isolation and start treating it as a workflow-friendly validation layer that can deliberately bring APIs into scope. This is where Invicti’s
+DAST-first
+approach maps to Latio’s recommendations: keep high-fidelity dynamic validation at the core, extend coverage with API discovery and testing, and use orchestration to make the output actionable across tools and environments so teams spend less time arguing about whether a finding is real and more time fixing what matters.
+How Latio describes Invicti’s DAST-first platform
+Keeping that understanding of modern DAST in mind, Latio’s Invicti spotlight highlights how a vendor with deep DAST roots is well positioned to operate as a broader platform rather than “just a scanner”. Recognizing Invicti as the 2026 DAST innovator in application security, Latio writes:
+“Today, Invicti provides a comprehensive set of dynamic testing features, alongside API and LLM discovery, LLM integration testing, and developer-oriented API testing and scanning.”
+‍
+—Latio 2026 Application Security Market Report, p. 53
+In the same section, the report notes that Invicti has been long known for robust DAST and has since expanded into a wider AppSec platform approach, incorporating application security posture management capabilities acquired via
+Kondukto
+. The emphasis is on what that enables operationally:
+Using high-fidelity
+DAST
+as the main validation engine for exploitable issues
+Adding
+API discovery
+and developer-friendly
+API scanning
+so APIs are not a blind spot
+Bringing LLM-related components into scope, including discovery and integration testing for those systems
+For teams already juggling multiple tools, Latio also calls out Invicti’s orchestration capabilities. Rather than insisting on a full rip-and-replace, the platform can coordinate existing scanners, deploy open-source tools, and run Invicti-supplied static and dynamic analysis tools across different development environments. This lets you centralize workflows and ownership while still getting value from tools you already own.
+On the AI side, Latio notes that Invicti has introduced AI-assisted testing aimed at identifying business logic issues and improving scan context, with the goal of reducing false positives and improving scan quality. For a market growing weary of empty “AI-powered security” pitches, the crucial part here is the outcome: better context and lower noise around verified issues you already care about, rather than AI as a magical new engine.
+Latio’s fit assessment is equally pragmatic. It suggests that Invicti is a match for mid-size enterprises looking for an all-in-one platform and larger enterprises that want strong DAST while keeping flexibility over their mix of other tools. This matches what many AppSec leaders are trying to do in practice: consolidate and standardize but without ripping out what already works and starting from zero.
+ASPM is now a core capability, not a separate category
+Latio is clear that application security posture management understood as standalone, management-only dashboards has been struggling to justify itself. The report positions the ASPM concepts of a few years ago as evolving into broader continuous threat exposure and exposure-centric programs, where testing and posture views are part of the same workflow rather than separate categories.
+In that context, the Invicti spotlight discusses ASPM in terms of what it helps teams do, not as a category logo. With Invicti, security posture capabilities are tied to:
+Coordinating multiple scanners and data sources into one workflow
+Mapping discovery and test findings to applications, services, and owners
+Supporting consistent processes across environments, rather than one-off views
+For a practitioner, the difference is meaningful and ties back to the need for clarity rather than more tools. Instead of introducing an additional external dashboard, you get a single place to see which applications and APIs you have, which ones are being tested, what is actually exploitable, and who is responsible for fixing it. Those practical insights matter more than whether the capability is labeled ASPM, CTEM, or something else.
+APIs and AI as first-class security citizens
+Latio’s report underlines what many teams already feel: APIs and AI components can no longer be treated as optional extras in AppSec.
+On APIs, the report explicitly recommends the use of API-driven DAST and treats meaningful API testing as a core element of a mature program. In practice, that means being able to:
+Discover APIs from definitions, gateways, or existing traffic patterns
+Pull in OpenAPI and other specs as part of scanning
+Exercise endpoints with the same authentication and flows that real clients use
+The Invicti spotlight reflects this by calling out API discovery and developer-oriented API testing as part of the platform, rather than something bolted on for a subset of services.
+On AI, Latio’s survey shows strong interest in AI pentesting capabilities as well as serious concerns about the speed and security of AI-generated code. The Invicti coverage points to LLM discovery, LLM integration testing, and AI-assisted testing that improves context and helps with business logic issues. The report also highlights growing concerns with AI-generated code – another area where Invicti’s DAST credentials help with coverage regardless of the origin and volume of code arriving in production.
+These are still emerging areas, and most teams are early in figuring out how to test AI systems safely. Latio’s framing and Invicti’s implementation both currently lean toward using AI where it can make existing testing smarter and more targeted, rather than assuming AI can outright replace dedicated scanners and deterministic checks.
+What Latio report means if you run an AppSec program
+Taken together, Latio’s analysis and its Invicti spotlight translate into some practical guidance for AppSec leaders and security engineers:
+Treat AppSec consolidation as a journey, not a switch. You are unlikely to replace your entire stack in one move, so look for platforms that can orchestrate existing scanners, help you standardize workflows, and gradually reduce the number of places you have to look.
+Judge platforms by how they affect developer experience and CI pipelines, not by how many tests they can theoretically run. Ask hard questions about false positives, build times, and how findings get to the right teams.
+Next time you hear “DAST is dead”, ask “which DAST?” Legacy, page-only scanners that cannot see your APIs or handle your auth flows may be on their way out, but API-driven, workflow-aware, authenticated DAST is very much part of the picture Latio describes.
+Look for application security posture management capabilities that help you answer real questions like what you have, what’s been tested, what’s exploitable, and who owns it – even if those features don’t come with a specific ASPM checkbox on a slide.
+Treat API and AI coverage as requirements, not nice-to-haves. Make sure you can bring APIs into scope through definitions and discovery, and that you have at least a starting point for testing AI-related components and code.
+Latio’s report suggests that platforms which align with these expectations will be best positioned to help teams move from scanning more to fixing the right things faster. In its vendor spotlight, Latio describes Invicti as a DAST-first example of that outcomes-oriented platform model.
+Where to go from here
+If you want to see how these trends play out across the broader market and how analyst recommendations map to real products and capabilities:
+Read the full Latio 2026 report
+to explore the survey data, buyer guidance, and vendor coverage in more detail.
+See how
+Invicti’s DAST-first platform
+fits your AppSec stack by mapping its dynamic testing, orchestration, API and LLM coverage, and AI-assisted testing to the tools and workflows you already rely on.
+‍
+Request a proof-of-concept demo
+to see Invicti at work in your existing application environment.
+ </Vulnerability>

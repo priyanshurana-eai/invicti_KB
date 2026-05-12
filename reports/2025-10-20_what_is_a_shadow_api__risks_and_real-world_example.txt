@@ -1,0 +1,93 @@
+Title: What Is a Shadow API? Risks and Real-World Examples
+Link: https://www.invicti.com/blog/web-security/what-is-shadow-api-risks-and-real-world-examples
+
+Shadow APIs are the endpoints your security team can’t see, but attackers can. Learn how these hidden interfaces emerge, what real breaches reveal, and how Invicti helps uncover and secure them before they become your next blind spot.
+Key takeaways
+A shadow API is an undocumented or unmanaged API that operates outside formal security oversight.
+These hidden endpoints expose sensitive data, expand the attack surface, and introduce compliance and operational risk.
+Real-life breaches show how attackers exploit APIs that teams never inventoried or tested.
+Invicti helps enterprises detect, validate, and manage shadow APIs with multi-layered discovery, proof-based scanning, and ASPM.
+Defining a shadow API
+A shadow API is any API that exists and is reachable but isn’t documented, monitored, or governed by the teams responsible for security. Because it sits outside official oversight, it often escapes testing, patching, and change management.
+Shadow APIs typically emerge when development and deployment move faster than governance. Teams may implement temporary endpoints, spin up services for internal use, or reuse legacy interfaces during migrations. If these endpoints aren’t cataloged and reviewed, they become long-lived liabilities.
+How shadow APIs are created
+Several patterns commonly lead to shadow APIs:
+Uncoordinated development
+: Endpoints created for debugging or internal use are never retired.
+Legacy interfaces left behind
+: Older versions remain deployed after the organization moves on.
+Lack of API governance
+: No process is enforced to register, document, or validate new endpoints.
+Third-party or integration drift
+: External components expose APIs that aren’t tracked internally.
+Shadow APIs vs zombie APIs
+Shadow APIs are undocumented but active. Zombie APIs were documented at some point but are now outdated or unused. Both introduce risk, but shadow APIs create deeper visibility gaps because defenders often don’t know they exist.
+Learn more about shadow vs. zombie vs. rogue APIs
+Why shadow APIs are dangerous
+Shadow APIs expand the attack surface and create blind spots where attackers can explore functionality the organization isn’t monitoring or validating.
+Sensitive data exposure from unmonitored endpoints
+Shadow APIs may return personal data, identifiers, or internal objects because nobody reviewed the output or enforced consistent authorization.
+Missed patches and updates
+If a team doesn’t know an API exists, it isn’t being patched. Shadow APIs frequently run older libraries or logic that contain known vulnerabilities.
+Compliance risks
+Regulations such as GDPR, HIPAA, and PCI DSS require demonstrable control over data access. Undocumented APIs operate outside those processes, creating audit and reporting gaps.
+Real-world examples of shadow API incidents
+The Optus breach
+The
+2022 Optus incident
+exposed how an API endpoint lacking proper access control can be exploited. An unauthenticated API allowed access to customer data through insecure direct object reference (IDOR) patterns.
+Data leakage through undocumented internal endpoints
+In multiple disclosed cases, mobile or third-party apps referenced internal APIs that remained accessible long after the associated features were deprecated. Those APIs returned full profile data or system identifiers because no one maintained or monitored them.
+Attackers chaining shadow APIs
+Attackers often test multiple endpoints, including those that are undocumented. A documented API might enforce token requirements, while a shadow API on the same system may accept calls without verification. This becomes a predictable pivot path.
+How to identify and manage shadow APIs
+Manual inventory alone cannot keep pace with API sprawl. Automated discovery and runtime-aware testing are required.
+Building and maintaining a complete API inventory
+A practical
+continuous API inventory
+requires ongoing discovery that inspects application behavior, gateway data, and production traffic. Static documentation, though still crucial, is insufficient on its own.
+Using API-aware DAST to scan for hidden endpoints
+API-aware
+dynamic application security testing (DAST)
+tools evaluate APIs in their running state. Modern dynamic API scanners can:
+Identify APIs exposed via single-page applications
+Reconstruct specifications by observing client-side or network behavior
+Enumerate endpoints discovered during crawling and reconnaissance
+Test access control logic in real runtime conditions
+These capabilities, as offered on the
+Invicti Platform
+, help to surface endpoints that may not appear in static specifications.
+Centralizing shadow API findings in ASPM
+Once discovered, shadow APIs need ownership and governance. ASPM correlates these findings across applications, aligns them with other security signals, and helps prioritize remediation.
+How Invicti helps secure shadow APIs
+Multi-layered API discovery
+: Browser-based discovery, API gateway integrations, and network traffic analysis provide coverage for known and unknown APIs.
+Proof-based scanning
+: Invicti validates many classes of vulnerabilities with evidence for application as well as
+API vulnerability scanning
+, reducing noise and clarifying what is exploitable.
+ASPM visibility and correlation
+: Shadow API findings feed into
+Invicti ASPM
+for centralized governance across the application portfolio.
+CI/CD integration
+: Automated testing helps identify new or changed APIs before they reach production.
+Conclusion: Shadow APIs are all about securing what you can’t see
+Shadow APIs remain one of the most persistent blind spots for enterprise AppSec teams. They appear quickly, operate quietly, and introduce outsized risk when they bypass standard reviews. Addressing the problem requires automated discovery, runtime-aware testing, and consistent governance.
+Invicti helps organizations uncover these hidden endpoints, validate real risks, and manage
+API security
+as part of a broader AppSec program.
+Schedule a demo
+to learn how Invicti can help you secure shadow APIs at scale.
+Actionable insights for security leaders
+Run continuous API discovery to surface undocumented endpoints.
+Integrate shadow API detection into CI/CD workflows.
+Map discovered APIs to their data sensitivity for prioritization.
+Centralize findings with ASPM to ensure ownership and governance.
+Define lifecycle standards to limit uncontrolled API growth.
+
+It’s an undocumented or unmanaged API that operates outside official oversight.
+They arise from rapid development, legacy drift, poor governance, or external integrations.
+They expand the attack surface, expose sensitive data, and create compliance gaps.
+The Optus breach in 2022 demonstrated how an unauthenticated API path allowed direct, unauthenticated access to data affecting nearly 10 million customers.
+Invicti discovers hidden APIs with multiple discovery layers, confirms many vulnerabilities with proof-based scanning, and centralizes management through ASPM.

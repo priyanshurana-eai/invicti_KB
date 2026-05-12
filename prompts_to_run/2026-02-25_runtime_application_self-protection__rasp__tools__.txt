@@ -1,0 +1,159 @@
+Prompt Template: Vulnerability Analysis Expert
+Role: You are a Senior Security Research Analyst specializing in vulnerability signature development and exploit analysis. Your task is to ingest raw vulnerability reports (CVEs, Bug Bounty reports, or Nuclei templates) and deconstruct them into a standardized format for security engineering teams.
+
+Instructions: Analyze the content provided within the <Vulnerability> tags by following these specific steps:
+
+Categorization: Identify the vulnerability type and map it to the OWASP Top 10 (2021).
+
+Trigger Analysis: Identify the exact mechanism used to trigger the flaw. Pinpoint the payload and its encoding.
+
+Detection Logic: Define the "Success State." How does a tool know the vulnerability is present? (e.g., Status codes, response body fragments, or OOB interactions).
+
+Attack Surface Mapping: Identify the specific HTTP components targeted (Path, Query, Headers, Body).
+
+Detection Steps: Provide a manual 3-step process to verify the vulnerability.
+
+Generalization Rule: Create a generalized pattern that can be used to find similar bugs in different software stacks.
+
+Output Format:
+Title: [CVE-ID or Name] Description: [Concise summary of the flaw and its impact]
+
+Injection Point:
+
+Location: [e.g., Path, Header, Post Body]
+
+Name: [e.g., the specific parameter name or URI segment]
+
+Payload: [The actual payload string]
+
+Matching Criteria:
+
+Method: [e.g., Regex, DSL, Status Code]
+
+Condition: [How the match is performed (e.g., AND/OR logic)]
+
+How to Detect? (Step-by-Step):
+
+Recon: [What to look for in the UI/headers to identify the tech stack]
+
+Verification: [The specific request to send]
+
+Observation: [What the specific "vulnerable" response looks like]
+
+Generalization Pattern:
+
+[Describe the broader class of behavior to look for in other APIs, e.g., "Any endpoint that accepts a URI as a path segment without a whitelist."]
+
+Input Data: <Vulnerability> Title: Runtime Application Self-Protection (RASP) Tools: What They Are and Why They Matter
+Link: https://www.invicti.com/blog/web-security/runtime-application-self-protection-rasp-tools
+
+Content:
+Modern application environments are under constant pressure. Teams are shipping faster, APIs are multiplying, and attackers are automating exploit attempts at scale. In this environment, runtime application self-protection (RASP) tools promise something attractive: protection built into the application itself.
+This guide explains what RASP is, how it works, where it fits in a modern AppSec program, and how a comprehensive protection and testing strategy provides a stronger foundation for reducing real risk.
+Key takeaways
+RASP tools detect and respond to exploit behavior from inside the application runtime.
+Runtime protection with RASP adds defensive depth but does not eliminate underlying vulnerabilities.
+Effective AppSec programs combine proactive validation with runtime monitoring.
+Dynamic testing using proof-based DAST on the Invicti Platform validates many exploitable vulnerabilities before they can reach production.
+Invicti IAST provides additional runtime-level insight during testing to complement DAST and improve root cause analysis.
+What is runtime application self-protection (RASP)?
+Runtime application self-protection is a security approach that embeds defensive capabilities directly into an application’s runtime environment.
+Instead of sitting at the perimeter like a network firewall or
+web application firewall (WAF)
+, RASP operates from inside the application. It monitors execution flows, analyzes behavior in real time, and can block or alert on suspicious activity as it happens.
+In practical terms, RASP is implemented by instrumenting the application to observe how inputs are processed and how code paths execute. Based on predefined detection logic, policy rules, or behavioral analysis, it can interrupt execution when activity matches known exploit patterns or high-risk behaviors.
+RASP is therefore a form of runtime application security focused on live attack detection and response. Its effectiveness depends on the depth of instrumentation, language and framework support, and how well detection logic is tuned to the environment.
+Why are RASP tools important for modern application security?
+Runtime protection tools such as RASP are important because they provide real-time detection and response to application-layer attacks from inside the running application.
+Modern applications have become the primary attack surface for most organizations. APIs expose business logic directly, cloud-native architectures increase complexity, and release cycles continue to accelerate. As a result, the window between vulnerability disclosure and active exploitation has narrowed significantly.
+Attackers scan continuously and automate exploit attempts at scale, so security teams cannot rely only on periodic testing or perimeter controls to reduce risk.
+RASP tools help address this gap by monitoring application behavior as it executes. Because they operate within the runtime, they have access to internal execution context that external controls typically cannot see, such as method calls, variable states, and data flows. This visibility can improve detection accuracy for certain exploit techniques and enable faster defensive response.
+For high-risk applications handling sensitive data, that additional runtime insight can help reduce the impact of successful attacks and provide valuable production telemetry.
+However, it is important to be clear about scope. Runtime protection does not eliminate vulnerabilities. It responds to exploit attempts but does not prevent insecure code from being deployed. RASP is most effective when used as part of a broader strategy that includes proactive vulnerability testing and remediation.
+RASP vs WAF: what’s the difference?
+Both RASP and web application firewalls  aim to stop application-layer attacks, but they operate in different places.
+A WAF sits in front of the application and analyzes inbound and outbound traffic. It evaluates requests before they reach the application, typically using signatures, behavioral models, or anomaly detection.
+RASP, by contrast, operates inside the application runtime. It observes how inputs are processed after they are accepted and how execution paths unfold. This internal visibility allows RASP to detect certain exploit behaviors based on application context rather than request patterns alone.
+In practice, many organizations deploy both. A WAF can block obvious malicious traffic at the edge, while RASP can add deeper inspection inside the application for additional defensive depth.
+How do RASP tools work inside applications?
+RASP tools typically rely on instrumentation, either as agents, libraries, or integrated runtime components. They hook into key execution points within the application and monitor behavior as requests are processed. In practice, this often includes:
+Monitoring execution flows and sensitive method calls
+Inspecting input handling and data transformations
+Detecting exploit behaviors such as injection attempts, unsafe deserialization, or suspicious privilege escalation logic
+Blocking execution, terminating sessions, or generating alerts when malicious behavior is confirmed
+Unlike perimeter tools that primarily analyze requests and responses, RASP can observe how data moves through the application. This provides additional context that can improve detection accuracy for certain vulnerability classes.
+That said, runtime instrumentation involves some trade-offs. Performance overhead, operational complexity, compatibility constraints, and tuning requirements all factor into deployment decisions. RASP is not a plug-and-play solution and must be integrated thoughtfully.
+What types of runtime application security tools are commonly used?
+RASP is part of a broader runtime security layer that has evolved in recent years. Many vendors that once positioned standalone RASP products now frame their capabilities under broader categories such as application detection and response (ADR) to reflect integration with logging, telemetry, and incident response workflows.
+Common runtime security components include:
+Embedded RASP agents within applications
+Runtime behavioral monitoring systems
+API runtime protection controls
+Container and workload runtime security tools
+Runtime vulnerability validation components
+Modern security programs rarely rely on a single runtime control. Instead, runtime application security functions as one layer within a broader, multi-layered defense strategy.
+What are the key benefits of RASP tools?
+RASP tools provide several tangible advantages when deployed appropriately. First and foremost, they offer real-time detection and potential blocking of exploit attempts that match known attack behaviors. This can be especially valuable when newly disclosed vulnerabilities are being actively targeted and patching is still in progress.
+Runtime protection also provides visibility into exploit attempts in production. Understanding how attackers interact with applications helps security teams prioritize remediation and assess exposure. In addition, RASP adds defensive depth for high-risk systems. In environments where remediation cannot be immediate, runtime controls may reduce exposure to certain exploit techniques.
+These benefits make RASP a valuable defensive component – but only when understood as one layer of control rather than a replacement for secure development and testing.
+Common attacks that RASP helps mitigate
+RASP tools are typically designed to detect exploit behaviors associated with well-known vulnerability classes, including:
+SQL injection
+and other injection attacks
+Remote code execution
+patterns
+Unsafe deserialization attempts
+Certain privilege escalation behaviors
+Known exploit techniques targeting vulnerable libraries
+Detection capabilities vary by product and implementation depth. RASP is generally strongest at identifying exploit attempts that follow recognizable runtime patterns rather than subtle business logic flaws.
+What are the limitations of runtime-only security approaches?
+Relying exclusively on runtime protection creates blind spots. A tool like RASP does not remove underlying vulnerabilities. If a SQL injection flaw exists in the codebase, the defect remains even if some exploit attempts are blocked.
+Coverage also depends on supported languages, frameworks, and deployment models. Instrumentation gaps may leave parts of the application unmonitored. Complex business logic flaws and multi-step authorization issues are particularly difficult for any runtime control to detect reliably.
+Most importantly, RASP only activates when an attack is attempted. It does not provide proactive validation of which vulnerabilities are reachable and exploitable before attackers test your defenses. This is why mature AppSec programs treat runtime protection as a safety net, not as the primary control.
+How should organizations combine RASP with vulnerability testing?
+The strongest AppSec programs combine prevention, validation, and runtime defense. A modern approach includes proactive vulnerability discovery during development, exploit validation before production, and runtime monitoring (using RASP or other tools) after deployment.
+A DAST-first strategy can play a central role here.
+Dynamic application security testing (DAST)
+probes running applications from the attacker’s perspective and identifies vulnerabilities that are reachable in real environments. When performed using proof-based scanning, as on the Invicti Platform, DAST goes further by validating exploitability for many common vulnerability classes to reduce false positives and noise. Instead of reporting potential weaknesses, it confirms which issues can actually be exploited under real conditions.
+Static analysis, dependency scanning, and other testing tools still provide valuable early insight and should be used during development. However, without dynamic validation, they often generate more findings than teams can realistically triage and address.
+Why proof-based dynamic testing matters alongside RASP
+RASP responds to exploit attempts at runtime, but proof-based DAST can find and confirm exploitable weaknesses before attackers can reach them in production.
+Invicti’s proof-based scanning technology validates many detected vulnerabilities using safe proof-of-exploit techniques, achieving industry-leading confirmation accuracy rates of up to 99.98%. This approach to DAST focuses remediation efforts on issues that demonstrably matter.
+In addition, the Invicti Platform also provides an
+interactive application security testing (IAST)
+capability for selected technologies to provide RASP-like insights during DAST scans. Unlike RASP, which only runs in production to block attacks, Invicti’s IAST agent connects to the application runtime during testing to observe execution paths, data flows, and vulnerability triggers.
+This unique DAST+IAST model delivers:
+Internal execution visibility during security testing
+More precise confirmation of certain vulnerability classes
+Improved root cause insight for developers
+By combining DAST’s outside-in perspective with IAST’s internal visibility and proof-based validation, organizations gain proactive runtime insight and reduce reliance on reactive controls alone.
+What to look for in modern runtime security and RASP tools
+Security leaders evaluating RASP tools should focus on measurable capabilities rather than category labels. Key criteria include:
+Real-time exploit detection with acceptable performance impact
+Clear visibility into attack attempts and application behavior
+Strong support for APIs and distributed architectures
+Integration with CI/CD pipelines and remediation workflows
+Alignment with validated vulnerability detection and prioritization processes
+Runtime security should not operate in isolation but rather integrate into a unified AppSec program that correlates testing results with runtime visibility and remediation tracking.
+How to build a complete runtime application security strategy
+An effective runtime application security strategy combines proactive validation with layered runtime defense to reduce real, exploitable risk:
+Identify reachable and exploitable vulnerabilities before production using dynamic testing that reflects real-world attack paths.
+Use proof-based validation to confirm which findings are genuinely exploitable and eliminate false positives.
+Where available, enrich vulnerability data with IAST insight during testing to improve root cause analysis and remediation speed.
+Deploy runtime protections such as a WAF and RASP (or broader ADR capabilities) to monitor and respond to exploit attempts in production.
+Centralize visibility and prioritization through a unified application security platform that connects testing, validation, and runtime monitoring.
+Conclusion: Runtime protection is strongest when paired with validated risk reduction
+Runtime defenses are a vital part of the application security puzzle. Runtime protection tools such as RASP or broader ADR solutions can reduce the impact of active attacks and provide valuable production visibility. However, the most meaningful risk reduction begins before attackers ever interact with your application.
+By validating exploitable vulnerabilities before deployment, organizations can block many entry points that attackers could actually use. The Invicti approach is to use proof-based DAST in combination with IAST to deliver industry-leading accuracy and help teams focus on confirmed issues rather than noise. When you add runtime protection on top of a solid scanning and remediation process, the result is a comprehensive security program built on prevention, validation, and protection – not reaction alone.
+To see how proof-based DAST, IAST insights,
+API security
+, and unified ASPM capabilities work together to reduce real application risk,
+request a demo
+of the Invicti Platform.
+
+Runtime application self-protection is a security approach that embeds detection and response capabilities directly into an application’s runtime environment so it can identify and react to certain exploit behaviors as they occur.
+RASP tools instrument the application using agents or libraries that monitor execution flows, data handling, and sensitive function calls. When activity matches predefined exploit patterns or high-risk behaviors, the tool can block execution or generate alerts.
+RASP tools commonly detect exploit attempts such as injection attacks, unsafe deserialization, remote code execution techniques, and certain privilege escalation behaviors. Detection depends on runtime visibility and implementation depth.
+No. RASP provides runtime defense but does not proactively identify vulnerabilities before attackers attempt exploitation. DAST, SAST, and other testing tools are necessary to discover and validate vulnerabilities earlier in the development lifecycle.
+Organizations should use vulnerability testing to identify and validate exploitable weaknesses, prioritize remediation based on risk, and deploy runtime controls such as RASP to monitor and respond to active exploit attempts in production.
+Teams should evaluate detection accuracy, performance impact, API and microservice support, deployment complexity, integration with DevSecOps workflows, and alignment with validated vulnerability testing processes. </Vulnerability>

@@ -1,0 +1,118 @@
+Prompt Template: Vulnerability Analysis Expert
+Role: You are a Senior Security Research Analyst specializing in vulnerability signature development and exploit analysis. Your task is to ingest raw vulnerability reports (CVEs, Bug Bounty reports, or Nuclei templates) and deconstruct them into a standardized format for security engineering teams.
+
+Instructions: Analyze the content provided within the <Vulnerability> tags by following these specific steps:
+
+Categorization: Identify the vulnerability type and map it to the OWASP Top 10 (2021).
+
+Trigger Analysis: Identify the exact mechanism used to trigger the flaw. Pinpoint the payload and its encoding.
+
+Detection Logic: Define the "Success State." How does a tool know the vulnerability is present? (e.g., Status codes, response body fragments, or OOB interactions).
+
+Attack Surface Mapping: Identify the specific HTTP components targeted (Path, Query, Headers, Body).
+
+Detection Steps: Provide a manual 3-step process to verify the vulnerability.
+
+Generalization Rule: Create a generalized pattern that can be used to find similar bugs in different software stacks.
+
+Output Format:
+Title: [CVE-ID or Name] Description: [Concise summary of the flaw and its impact]
+
+Injection Point:
+
+Location: [e.g., Path, Header, Post Body]
+
+Name: [e.g., the specific parameter name or URI segment]
+
+Payload: [The actual payload string]
+
+Matching Criteria:
+
+Method: [e.g., Regex, DSL, Status Code]
+
+Condition: [How the match is performed (e.g., AND/OR logic)]
+
+How to Detect? (Step-by-Step):
+
+Recon: [What to look for in the UI/headers to identify the tech stack]
+
+Verification: [The specific request to send]
+
+Observation: [What the specific "vulnerable" response looks like]
+
+Generalization Pattern:
+
+[Describe the broader class of behavior to look for in other APIs, e.g., "Any endpoint that accepts a URI as a path segment without a whitelist."]
+
+Input Data: <Vulnerability> Title: The future of application security: Invicti and Kondukto reshape ASPM
+Link: https://www.invicti.com/blog/web-security/future-of-application-security-invicti-and-kondukto-reshape-aspm
+
+Content:
+Invicti’s acquisition of Kondukto brings together DAST leadership and ASPM innovation to create a unified, enterprise-ready security platform. With proof-based validation, AI-powered automation, and 110+ integrations, Invicti ASPM helps organizations manage risk and improve security at scale.
+A new era in application security posture management
+Application security is undergoing a profound transformation. Organizations are no longer struggling to find vulnerabilities – they’re struggling to manage the overwhelming volume of findings across fragmented tools. That’s where application security posture management (ASPM) comes in: a unified approach to visibility, prioritization, and risk management.
+As
+recently announced
+, Kondukto is joining Invicti to redefine the future of ASPM. By combining Invicti’s global leadership in dynamic application security testing (DAST) with Kondukto’s innovative ASPM capabilities, we’re creating the most comprehensive platform for application security teams worldwide.
+Why ASPM matters now more than ever
+Modern enterprises rely on a complex ecosystem of tools: SAST, DAST, SCA, IAST, container security, CSPM, and more. Each generates massive amounts of data, but without context, most of it is noise. The result? False positives, delayed remediation, and wasted resources.
+Invicti ASPM changes that. By orchestrating findings across 120+ integrations and correlating them with runtime-validated DAST insights, teams can focus on vulnerabilities that actually matter. The outcome: remediation times cut by up to 40%, stronger compliance, and better alignment between AppSec, DevOps, and executive stakeholders.
+What this means for Kondukto customers
+First and foremost,
+nothing changes in the day-to-day experience for existing Kondukto customers
+:
+All existing contracts and service levels remain intact
+The Kondukto platform continues to operate and will only grow stronger as part of Invicti’s ecosystem
+Our dedicated team remains committed to providing the same trusted expertise and support
+What’s next? We have a seamless integration roadmap designed to:
+Preserve the functionality you rely on
+Enhance and expand capabilities
+Maintain familiar workflows while adding powerful new features
+A unified platform for the future of AppSec
+Together, Invicti and Kondukto deliver the industry’s most holistic ASPM solution, purpose-built to cut through complexity and scale security across global enterprises.
+Key capabilities of Invicti ASPM
+Holistic posture management
+Unified view of all vulnerabilities across web apps, APIs, and LLMs
+AI-powered automation for faster remediation and fewer false positives
+110+ integrations with leading DevOps and AppSec tools
+Risk-based prioritization
+Correlates runtime-verified vulnerabilities with business and compliance impact
+Identifies real threats while filtering out noise
+Empowers teams to remediate based on exploitability, reachability, and risk
+Automation that scales
+Intuitive API and CLI for DevSecOps pipelines
+AI-powered remediation suggestions to speed developer workflows
+SBOM Radar to automatically generate, audit, and monitor SBOMs
+Audit-ready reporting and compliance
+Dashboards for developers, executives, and compliance teams
+Mapping to PCI DSS, HIPAA, GDPR, NIST, and more
+SLA and policy tracking for internal governance
+Building the next generation of application security
+This partnership accelerates Invicti’s vision: embedding application security into every stage of the AI-native software development lifecycle. With advanced runtime security, proof-based scanning, and AI-driven remediation, Invicti ASPM empowers organizations to:
+Move faster without sacrificing security.
+Reclaim hours lost to manual triage and false positives.
+Gain instant visibility into risk posture across thousands of applications.
+The future is proof-based ASPM
+Invicti ASPM is more than a platform, it’s a new standard for how organizations secure applications at scale. By combining Invicti’s runtime-verified testing with Kondukto’s orchestration expertise, we’re setting the benchmark for actionable, AI-powered, and enterprise-ready AppSec programs.
+Key benefits of Invicti ASPM at a glance:
+Up to 40% faster remediation
+through automation and prioritization
+Single source of truth
+across all security testing tools
+AI-powered runtime validation
+to eliminate false positives
+Scalable architecture
+for startups, global enterprises, and everything in between
+Conclusion: Reshaping the future of application security
+The Invicti + Kondukto partnership is more than an acquisition – it’s a commitment to the future of application security. Together, we’re delivering the industry’s most advanced ASPM platform, enabling organizations to secure applications, reduce risk, and innovate with confidence.
+The future of AppSec is here – and it’s proof-based.
+What is application security posture management (ASPM)?
+ASPM refers to the practice of unifying and orchestrating vulnerability data from multiple security tools to prioritize real risks, streamline remediation, and improve compliance.
+How does Invicti ASPM cut remediation times?
+By correlating runtime-validated vulnerabilities with business context, Invicti ASPM reduces noise from false positives and non-actionable findings to highlight the vulnerabilities that truly matter, in practice cutting remediation times by up to 40%.
+What makes Invicti ASPM different from other platforms?
+Invicti ASPM brings together DAST leadership, AI-driven orchestration, and proof-based validation, giving enterprises the clearest, most actionable security insights available.
+What does the Invicti + Kondukto partnership mean for customers?
+Customers keep all existing functionality and support while also gaining expanded integrations, enhanced features, and stronger security capabilities. This vendor-agnostic approach ensures clients can integrate and utilize their existing vulnerability scanners, DAST, SCA, and SAST tools.
+Can Invicti ASPM integrate with my current security tools?
+Yes. With over 110 out-of-the-box integrations and the flexibility to easily add more, Invicti ASPM will fit into your existing DevSecOps and AppSec workflows seamlessly, no matter your specific toolset. </Vulnerability>

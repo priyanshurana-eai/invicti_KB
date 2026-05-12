@@ -1,0 +1,208 @@
+Prompt Template: Vulnerability Analysis Expert
+Role: You are a Senior Security Research Analyst specializing in vulnerability signature development and exploit analysis. Your task is to ingest raw vulnerability reports (CVEs, Bug Bounty reports, or Nuclei templates) and deconstruct them into a standardized format for security engineering teams.
+
+Instructions: Analyze the content provided within the <Vulnerability> tags by following these specific steps:
+
+Categorization: Identify the vulnerability type and map it to the OWASP Top 10 (2021).
+
+Trigger Analysis: Identify the exact mechanism used to trigger the flaw. Pinpoint the payload and its encoding.
+
+Detection Logic: Define the "Success State." How does a tool know the vulnerability is present? (e.g., Status codes, response body fragments, or OOB interactions).
+
+Attack Surface Mapping: Identify the specific HTTP components targeted (Path, Query, Headers, Body).
+
+Detection Steps: Provide a manual 3-step process to verify the vulnerability.
+
+Generalization Rule: Create a generalized pattern that can be used to find similar bugs in different software stacks.
+
+Output Format:
+Title: [CVE-ID or Name] Description: [Concise summary of the flaw and its impact]
+
+Injection Point:
+
+Location: [e.g., Path, Header, Post Body]
+
+Name: [e.g., the specific parameter name or URI segment]
+
+Payload: [The actual payload string]
+
+Matching Criteria:
+
+Method: [e.g., Regex, DSL, Status Code]
+
+Condition: [How the match is performed (e.g., AND/OR logic)]
+
+How to Detect? (Step-by-Step):
+
+Recon: [What to look for in the UI/headers to identify the tech stack]
+
+Verification: [The specific request to send]
+
+Observation: [What the specific "vulnerable" response looks like]
+
+Generalization Pattern:
+
+[Describe the broader class of behavior to look for in other APIs, e.g., "Any endpoint that accepts a URI as a path segment without a whitelist."]
+
+Input Data: <Vulnerability> Title: Content Security Policy (CSP) Header Not Set: Vulnerability & How to Fix It
+Link: https://www.invicti.com/blog/web-security/content-security-policy-csp-header-not-set-vulnerability-how-to-fix-it
+
+Content:
+A missing Content Security Policy leaves browsers without guidance on which scripts and resources to trust. That gap exposes your application to cross-site scripting (XSS), script injection, and other unwanted third-party behavior. This guide explains what the issue means, why it matters, and how to fix it across common web servers and application frameworks without breaking functionality.
+‍
+Key takeaways
+A missing Content Security Policy header leaves your application without any browser-level restrictions on content sources, creating a much larger attack surface, especially for XSS.
+Setting a CSP header at the server or application level is the required fix and provides an immediate security improvement.
+Test CSP values in report-only mode to identify violations and refine your policy before enforcing it in production.
+Automated scanning and validation ensure CSP is applied consistently across your environment and detect regressions early.
+Invicti DAST with proof-based scanning reports missing CSP headers as well as XSS vulnerabilities exposed by CSP gaps, and provides direct remediation guidance.
+What is a Content Security Policy?
+A Content Security Policy is an HTTP response header that tells browsers which scripts, styles, frames, and other resources can load on a page. By restricting what is allowed to execute, CSP reduces the risk of
+cross-site scripting (XSS)
+and code injection, especially in modern environments filled with third-party code.
+A robust CSP acts as a guardrail for runtime behavior. Even if an attacker finds an injection point, a restrictive policy can stop their payload from running.
+What does “CSP header not set” mean?
+If your application does not send a
+Content-Security-Policy
+header, the browser has no information about content source restrictions to enforce. All inline scripts, external scripts, and frames are treated as allowed unless blocked by some other mechanism. From a security standpoint, running an app like that is equivalent to driving without seatbelts.
+Risks of missing CSP
+Without CSP enforcement, an attacker has more freedom to introduce untrusted scripts through
+reflected
+,
+stored
+, or
+DOM-based XSS
+. This can lead to session hijacking, phishing overlays, data exfiltration, or tampering with legitimate page content. Third-party scripts that load from advertising networks, analytics tools, or widgets also become a higher-risk surface because they can be replaced upstream with malicious versions.
+CSP can also help restrict framing and mitigate clickjacking when combined with
+frame-ancestors
+. While it is not a complete substitute for
+X-Frame-Options
+, modern deployments often rely on CSP as the primary layer of protection.
+Real-world incidents frequently involve untrusted scripts injected into compromised libraries or advertising channels. Without CSP, these attacks run silently and can persist until discovered through other means.
+How to detect missing CSP headers
+Dynamic application security testing (DAST)
+is the most reliable way to spot missing or ineffective security headers at scale because it observes the running application. A modern
+application security platform
+can check every reachable page and surface inconsistent header behavior or areas where CSP has not been applied. In CI/CD environments, header validation helps catch regressions before they ship, while browser developer tools provide a quick manual check. If an application includes XSS vulnerabilities, a DAST with proof-based scanning further validates whether they are exploitable and whether a CSP would have an effect on exploitability.
+How to fix the “CSP header not set” vulnerability
+To resolve this issue, configure your application or web server to send a
+Content-Security-Policy
+header with restrictive directives. Start with a minimal policy to enable enforcement, then tune it to match real application needs.
+Two example policies are included in this guide. The first is a minimal valid CSP to only allow content from your own site (from the same origin):
+Most examples in this guide here show this minimal version to keep things short. In practice, though, most sites and web applications require external content loaded from CDNs and other sources, so your CSP needs to account for that. Here’s a more realistic production CSP that you can customize to your specific needs:
+This production example assumes a typical structure with a content delivery network, required fonts and styles, and the use of nonces to manage inline scripts (see below for more about nonces). Real deployments will vary, but the general pattern is widely applicable. Note that
+object-src
+, though still widely used and supported, will be deprecated in
+CSP3
+.
+Learn more about available CSP directives and values.
+Where to set CSP headers
+Content security policies can be set at several different levels:
+Web server config
+Application framework
+Individual application responses (in headers or HTML)
+Server-level configuration is the most reliable approach in most cases because it ensures that every response includes a CSP header, regardless of which part of the application generates it. This helps avoid gaps caused by routing differences or legacy endpoints that run outside the main framework and also makes central maintenance much easier.
+Application-level CSP header generation offers more flexibility when you need dynamic nonces, route-specific directives, or programmatic control over complex rendering logic. For special cases or tightly scoped testing, you can apply a limited set of CSP directives using meta tags in the HTML itself, although this is less secure because it takes effect only after the page begins loading.
+In practice, most organizations use a combination of server-level policies for broad coverage and framework-level policies where dynamic behavior or fine-grained control is needed. CSP headers rather than meta tags should be used wherever possible.
+Fixing missing CSP errors in common web servers
+Setting any CSP header at the server level requires a configuration change followed by careful testing to ensure that all legitimate resources continue to load.
+Setting CSP for Nginx
+To apply a minimal valid policy, add the following to your Nginx server config block:
+Note the additional
+always
+parameter – without this, the CSP header won’t be set on error responses (4xx, 5xx). Error pages are extremely common XSS targets, and omitting the
+always
+parameter would leave them unprotected by CSP.
+For a more realistic deployment, replace the value with the expanded policy set shown earlier. Reload Nginx to apply the update.
+Setting CSP for Apache
+First, ensure the headers module is enabled, then add a CSP header to your VirtualHost or main configuration:
+As with Nginx, replace the minimal value with a broader policy when you are ready. Restart Apache to apply the changes.
+Setting CSP for IIS
+Configure the header using the IIS Manager interface by opening HTTP Response Headers for the desired site and adding:
+Name:
+Content-Security-Policy‍‍
+Value:
+default-src 'self';
+You can substitute the production policy at any time. Restart the site if needed to ensure the header is applied consistently.
+Fixing missing CSP errors at the application or framework level
+Some teams prefer to set CSP within application code so that the header is generated for every response. This approach is straightforward in modern frameworks and the only major difference is the function you call to set the header. Again, the examples only use the minimal valid policy for clarity. Your actual production CSP will be much longer, but it’s set in the same way.
+Adding CSP headers in application code
+For example, in Express, you would pass the header name and value to the
+set()
+method of the response:
+Doing this in Flask or Django is very similar but uses the headers array of the response:
+For Java and Spring Security, you can append a filter or security configuration object to the header, for example:
+How to add nonce values to CSP headers
+Setting CSP headers at the application level is necessary if you use nonces to secure your inline script sources. A nonce means a “number used once,” and it’s used to provide a unique script identifier. At a minimum, note that the nonce must be:
+Cryptographically random
+Generated per-request
+Inserted into both the CSP header and inline script tags
+Learn more about securing inline scripts using CSP.
+Adding CSP using HTML meta tags (not recommended)
+If setting a CSP header is not practical, some CSP directives can be added using HTML meta tags:
+Meta-based CSP enforcement has several major limitations:
+CSP in meta headers is only applied after the HTML document begins parsing.
+Meta tags cannot use the
+frame-ancestors
+,
+report-uri
+,
+report-to
+, or
+sandbox
+directives.
+Directives need to be set and maintained per page rather than centrally.
+Server-level headers remain the recommended approach for full protection.
+Before you deploy a CSP: Testing and validation steps
+Enforcing a Content Security Policy without preparation and testing can break legitimate functionality, especially when sites rely on inline scripts or external resources. A safe rollout includes a testing period and iterative tuning.
+Use Content-Security-Policy-Report-Only mode
+Report-only mode lets you identify policy violations without blocking functionality. This uses a separate
+Content-Security-Policy-Report-Only
+header that accepts identical values to the actual CSP header but only reports policy violations instead of blocking content. The two headers can be combined (sent together) if you want to test some new directive while still enforcing the existing policy.
+A minimal report-only header looks like this, where
+report-to
+(previously
+report-uri
+) specifies the address to send policy violation reports to (these are POST requests in JSON format):
+While the
+report-to
+parameter is required for reporting to work, you don’t necessarily have to set up a dedicated parser. For small-scale work, you can simply observe the reports in your browser’s dev tools.
+During the testing phase, you can compare expected behavior with actual violations and adjust directives until you’re ready to apply them in production.
+Check for CSP violations in the browser
+Modern browsers log CSP issues in the developer console. Reviewing these messages provides insight into which scripts, frames, and connections need explicit allowances.
+Validate with automated tools
+Tools such as Google’s CSP Evaluator help identify weak directives, overly broad allowances, or unsafe patterns. They are useful early in deployment, especially when policies grow complex.
+Best practices for long-term CSP management
+Use nonces or hashes for better control over inline scripts, especially as frameworks render dynamic content.
+Avoid or minimize wildcards to reduce the risk of unintentionally allowing untrusted resources.
+Maintain a list of trusted origins to keep your policies in sync with application changes.
+Use Subresource Integrity (SRI) to add an extra layer of protection for external scripts.
+Perform periodic audits to ensure the policy remains aligned both with real application behavior and with security requirements.
+Business and compliance impact of fixing CSP errors
+A well-implemented CSP can greatly reduce the exploitability of many XSS vectors. It also supports control requirements in standards such as PCI DSS, SOC 2, HIPAA, and ISO 27001. Avoiding script-based compromise lowers the cost of incident response, especially for customer-facing applications that handle sensitive data.
+How Invicti helps fix and prevent CSP errors
+Invicti’s
+DAST scanner
+makes it easy to identify missing or inconsistent CSP headers as part of routine scanning, so you do not have to rely on manual checks across different environments. Because the scanner tests the actual running application rather than the source code, it shows where headers are absent, overridden, or applied only on some routes to help track down configuration drift and gaps that are hard to see from the code alone.
+When a scan identifies XSS issues, Invicti’s proof-based scanning will usually confirm whether they are exploitable and often also provide a one-click proof of concept reproducing the issue. This gives you a clearer picture of where a CSP may have the most impact and which findings require immediate attention.
+For teams working across multiple environments, the Invicti platform also helps surface third-party script usage and API endpoints that might influence CSP decisions. Developers get actionable results that fit into existing workflows, which makes CSP fixes easier to prioritize and verify without slowing down release cycles.
+Turning CSP from a source of errors into a reliable safeguard
+CSP is one of the most impactful security headers you can deploy because it provides immediate protection against common script-based attacks. Once you fix a missing or overly permissive header and fine-tune your policy, you can fold CSP into broader security hardening efforts that improve resilience with relatively low overhead. Automated scanning, consistent enforcement, and well-defined governance help ensure CSP remains a dependable layer of defense as your applications evolve.
+Actionable insights for security leaders
+Require CSP as part of your application security baseline.
+Use automated scanning to routinely check for missing or inconsistent CSP and other security headers.
+Enforce CSP through CI/CD to prevent regressions.
+Use report-only mode during rollouts and changes to avoid breaking functionality.
+Train developers on proper header configuration and secure patterns.
+Use validated vulnerability results to prioritize CSP-related fixes.
+‍
+
+It means the application is not setting a Content-Security-Policy header to tell the browser which sources for scripts and other resources are permitted and which should be blocked.
+CSP is one of the most powerful security headers. When set correctly, it can prevent a large proportion of cross-site scripting (XSS), code injection, data theft, and malicious script execution attempts by precisely controlling what resources a browser can safely load.
+Add a
+Content-Security-Policy
+header in your web server config or application code to restrict permitted content sources. You can usually start with
+default-src 'self'
+to block all external content and then fine-tune the policy for your application. Start in report-only mode before enforcing the policy in production.
+Not all, but a well-designed CSP can eliminate many XSS attack vectors and make others harder to exploit. It also limits the scope of any successful attacks.
+Invicti’s DAST scanner flags missing or weak CSP headers and uses proof-based scanning to validate real XSS vulnerabilities, including those made possible by CSP gaps. </Vulnerability>

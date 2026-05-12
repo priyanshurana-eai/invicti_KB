@@ -1,0 +1,129 @@
+Prompt Template: Vulnerability Analysis Expert
+Role: You are a Senior Security Research Analyst specializing in vulnerability signature development and exploit analysis. Your task is to ingest raw vulnerability reports (CVEs, Bug Bounty reports, or Nuclei templates) and deconstruct them into a standardized format for security engineering teams.
+
+Instructions: Analyze the content provided within the <Vulnerability> tags by following these specific steps:
+
+Categorization: Identify the vulnerability type and map it to the OWASP Top 10 (2021).
+
+Trigger Analysis: Identify the exact mechanism used to trigger the flaw. Pinpoint the payload and its encoding.
+
+Detection Logic: Define the "Success State." How does a tool know the vulnerability is present? (e.g., Status codes, response body fragments, or OOB interactions).
+
+Attack Surface Mapping: Identify the specific HTTP components targeted (Path, Query, Headers, Body).
+
+Detection Steps: Provide a manual 3-step process to verify the vulnerability.
+
+Generalization Rule: Create a generalized pattern that can be used to find similar bugs in different software stacks.
+
+Output Format:
+Title: [CVE-ID or Name] Description: [Concise summary of the flaw and its impact]
+
+Injection Point:
+
+Location: [e.g., Path, Header, Post Body]
+
+Name: [e.g., the specific parameter name or URI segment]
+
+Payload: [The actual payload string]
+
+Matching Criteria:
+
+Method: [e.g., Regex, DSL, Status Code]
+
+Condition: [How the match is performed (e.g., AND/OR logic)]
+
+How to Detect? (Step-by-Step):
+
+Recon: [What to look for in the UI/headers to identify the tech stack]
+
+Verification: [The specific request to send]
+
+Observation: [What the specific "vulnerable" response looks like]
+
+Generalization Pattern:
+
+[Describe the broader class of behavior to look for in other APIs, e.g., "Any endpoint that accepts a URI as a path segment without a whitelist."]
+
+Input Data: <Vulnerability> Title: ASPM vs CNAPP: Where Does Cloud Security End and Application Security Begin?
+Link: https://www.invicti.com/blog/web-security/aspm-vs-cnapp-where-does-cloud-security-end-and-application-security-begin
+
+Content:
+As cloud security and application security platforms converge, many organizations struggle to understand where infrastructure protection ends and application risk begins. CNAPP and ASPM both promise broad coverage, but knowing which vulnerabilities are actually exploitable – not just exposed – is what ultimately determines your real security posture.
+The lines between cloud security and application security are increasingly blurred. CNAPP solutions now claim broad coverage from infrastructure to applications, while ASPM solutions promise unified visibility across the software development lifecycle. For security teams, the challenge is understanding what risks are actually covered with each approach – and which are not.
+The core question is the same: what can actually be exploited right now?
+CNAPP and ASPM approach that question from different directions. CNAPP focuses on exposure at the infrastructure level – configurations, permissions, and runtime environments. ASPM focuses on application-level risk – vulnerabilities in code, APIs, and logic. Treating the two as directly interchangeable leads to blind spots and misplaced confidence.
+Key takeaways
+CNAPP and ASPM address different layers – infrastructure exposure vs application-level risk.
+CNAPP provides real-time visibility into cloud environments but focuses on inferred exposure, not confirmed exploitability.
+ASPM connects findings across security tools to improve vulnerability and risk management across the application lifecycle.
+Accurate prioritization depends on validation – knowing which vulnerabilities are actually exploitable.
+The strongest security posture comes from combining CNAPP for cloud visibility with runtime-validated ASPM and testing for application risk
+What is CNAPP?
+CNAPP stands for cloud-native application protection platform, and it’s a security product that consolidates multiple cloud security solutions into a unified platform. A typical CNAPP combines cloud security posture management (CSPM), a cloud workload protection platform (CWPP), and infrastructure-as-code scanning to deliver centralized visibility, policy enforcement, and runtime protection.
+CNAPP solutions focus on the infrastructure that supports applications. This includes monitoring configurations, managing permissions, securing Kubernetes and serverless workloads, and protecting runtime environments. They also contribute to supply chain security by analyzing infrastructure dependencies, scanning repositories, and identifying risks in open source components.
+Modern CNAPP platforms provide graph-based analysis and map relationships between assets to model attack paths. This helps security operations teams understand how exposures could be leveraged in an attack.
+However, these insights are still based on inferred risk. CNAPP identifies exposure and connectivity but typically does not actively test applications to confirm exploitability. Even as some vendors extend into application security with features like software composition analysis, the emphasis remains on breadth over depth.
+What is ASPM?
+Application security posture management (ASPM) addresses how to manage risk across the application layer in modern DevSecOps environments. ASPM tools aggregate and, depending on the tool, may also correlate and prioritize findings from data sources across the AppSec toolchain, including DAST, SAST, software composition analysis, API security testing, and more. The goal is to reduce tooling silos, streamline vulnerability management, and provide a unified view of risk across the application lifecycle.
+This is especially valuable in environments where security issues are spread across tools, teams, and stages of the SDLC. By connecting these signals, ASPM helps teams move from fragmented visibility to coordinated action.
+That said, ASPM is a diverse product category that encompasses both dedicated solutions and ASPM capabilities integrated into broader platforms. Many dedicated ASPM products rely heavily or entirely on aggregated signals from external scanners, and their effectiveness depends on the quality of testing data they receive. Without a reliable validation signal, prioritization can still reflect assumptions more than real-world risk.
+Leading ASPM approaches address this by combining correlation with deeper testing and orchestration. This includes:
+Correlating findings across tools and runtime environments
+Prioritizing issues based on exploitability and business impact
+Integrating with developer workflows to support shift-left practices
+Providing real-time visibility into application and API risks
+Validation is the key differentiator. AppSec platforms that incorporate validated ASPM to indicate which vulnerabilities are actually exploitable can help teams focus on critical issues instead of noise.
+ASPM vs CNAPP: Different layers, different answers
+CNAPP and ASPM both improve overall security posture, but they do so in different ways.
+CNAPP focuses on cloud environment exposure:
+Is your infrastructure configured securely?
+Are permissions and policies correctly enforced?
+Are workloads and runtime environments protected?
+ASPM focuses on application-level risk:
+What’s your testing coverage and overall application security posture?
+How do risk signals connect across the SDLC?
+What work should be prioritized to reduce real-world exposure?
+The difference comes down to securing your infrastructure versus the applications that you’re running on it. This distinction matters in modern architectures built on APIs and microservices, where infrastructure security alone does not guarantee application security.
+Where enterprises can get it wrong
+Organizations often blur the line between CNAPP and ASPM, partly because CNAPP aligns naturally with cloud initiatives. It is typically owned by cloud or security operations teams and delivers immediate value through visibility and compliance. With “application protection” in the name, this can lead to the assumption that CNAPP also covers application security in depth. In reality, it usually does not provide deep, application-layer exploit validation.
+The result is over-reliance on infrastructure-level signals. A cloud environment may be fully compliant yet still expose critical application security risks. Consider a scenario where a public API runs in a well-configured cloud environment with no critical misconfigurations, and CNAPP reports a strong posture. However, the API has a broken authorization flaw that exposes sensitive data. From an infrastructure perspective, everything looks secure – but from an application perspective, it is fully exploitable.
+This gap between exposure and exploitability is where many breaches occur.
+What gets lost when CNAPP tries to do AppSec
+As CNAPP platforms expand into AppSec, key gaps remain. Most importantly, they lack active, application-layer exploit validation. CNAPP can identify potential issues and map exposure paths, but it does not simulate real attacks against running applications. This makes it harder to distinguish between theoretical and critical issues.
+Coverage is another challenge. APIs represent a large and often under-tested attack surface. Without deep API testing, vulnerabilities that expose sensitive data or core functionality can go unnoticed.
+Business logic testing is also typically absent. Many high-impact vulnerabilities stem from how applications handle workflows and data, which requires dynamic testing in real runtime environments.
+The result is a risk of false confidence – believing coverage and “protection” are complete when key vulnerabilities remain.
+Where CNAPP and ASPM work best together
+To be clear, it’s not a case of one being better than the other – CNAPP and ASPM are different tools that are most effective when correctly used together.
+CNAPP secures infrastructure, enforces policies, and provides visibility into runtime environments. ASPM integrated with an effective AppSec toolset builds on this by correlating findings, enabling effective triage, and focusing on application-layer risk. Thus, they are best used together: CNAPP secures infrastructure and workloads, while ASPM secures applications and APIs.
+One common challenge is that CNAPP is typically owned by cloud or security operations teams, while ASPM and testing sit with AppSec. Without integration, this creates silos that slow remediation. A more effective layered model combines:
+CNAPP for infrastructure visibility and runtime protection
+ASPM for application-layer visibility and vulnerability management
+Integrated workflows supporting DevSecOps across the SDLC
+How Invicti delivers true application security depth
+If CNAPP shows what is exposed at the infrastructure level, the next step is determining what is exploitable at the application level. Invicti’s application security platform is built for this purpose – it focuses primarily on finding and testing web applications and APIs in real runtime environments, with an ASPM foundation to bring together and correlate findings from multiple security scanners.
+At the core of Invicti’s platform is proof-based
+dynamic application security testing (DAST)
+, which validates many common vulnerabilities by demonstrating exploitability. This replaces assumption with evidence and helps security teams prioritize confirmed issues while reducing false positives. The platform also includes
+API discovery and scanning
+,
+SAST
+,
+SCA
+, and even several infrastructure-related tools such as an IaC scanner and container security component.
+This testing depth is combined with
+ASPM
+capabilities that correlate findings, add context, and support orchestration across the SDLC and CI/CD pipelines. The result is more effective triage, faster remediation, and better alignment between security and development teams.
+CNAPP might show you what infrastructure is exposed, but Invicti shows which apps and APIs are exploitable.
+Conclusion: Don’t let platform convergence create security gaps
+Platform boundaries may be blurring, but the risks remain distinct: CNAPP helps secure cloud environments, while ASPM manages application risk. The key difference is infra-level exposure versus app-level exploitability.
+In many real-world attacks, cloud misconfigurations provide initial access, but application vulnerabilities determine the impact.
+To reduce real risk, organizations need visibility into what can actually be exploited in their apps and APIs, along with the ability to fix issues efficiently. The Invicti Application Security Platform provides that clarity by layering security testing and proof-based ASPM capabilities.
+Request a demo
+to see Invicti at work in your application environments.
+
+CNAPP focuses on cloud infrastructure security, including configurations, workloads, permissions, and runtime environments. ASPM focuses on application-layer security posture by helping teams correlate findings from scanners and manage vulnerabilities to prioritize risk across the application lifecycle.
+No. CNAPP may include some AppSec features, but it focuses on infrastructure and lacks the depth and testing capabilities needed to find and validate vulnerabilities at the application level. ASPM operates on apps and APIs, which complements CNAPP by focusing on exploitable risk.
+Most large enterprises benefit from using both for more complete coverage: CNAPP addresses infrastructure risk, while ASPM addresses application risk.
+CNAPP tools are designed primarily for infrastructure security. Their AppSec features typically lack deep testing, business logic analysis, and exploitability validation.
+Invicti is purpose-built for application security. It combines proof-based DAST with ASPM capabilities to deliver validated vulnerability detection and more effective prioritization for web applications and APIs. </Vulnerability>
